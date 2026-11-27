@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Growing Stories · 台日故事旅行</title>
+<style>
+/* ===== 基本設定 ===== */
+:root{--ink:#293d48;--muted:#85766b;--line:#decab0;--paper:#fffaf1;--rose:#c16a58;--rose-d:#914640;--tw:#4a8eac;--jp:#c8737b;--green:#71917b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","Noto Sans JP",system-ui,sans-serif;background:#f1e7d8;background-image:radial-gradient(#bca98b33 .65px,transparent .65px),linear-gradient(135deg,#faf4e9,#eee3d5);background-size:7px 7px,auto}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1600px;margin:auto;padding:0 clamp(14px,2.3vw,44px)}
+main{padding-bottom:95px}
+.page{display:none}.page.on{display:block}
+.page:not(#home){max-width:1220px;margin:0 auto;padding-top:23px}
+.muted,.hint{color:var(--muted);font-size:13px;line-height:1.75}
+.eyebrow{font:italic 12px Georgia,serif;letter-spacing:3px;color:#976e52}
+
+/* ===== 頁首與選單 ===== */
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#fffdf7,#faf4e8);border-bottom:1px solid #bfae97;box-shadow:0 2px 13px #79644612}
+.top-in{min-height:80px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:14px;cursor:pointer}
+.brand .logo{width:46px;height:46px;display:grid;place-items:center;font-size:27px;background:#f5e8d2;border:1px dashed #b38c60;border-radius:3px;transform:rotate(-7deg);box-shadow:2px 3px 0 #b49b7740}
+.brand strong{display:block;font:600 clamp(20px,2.4vw,32px) Georgia,"Times New Roman",serif;color:#172d3b;letter-spacing:-.5px}
+.brand small{display:block;color:#685d4e;font-size:12px;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.role{border:1px solid #d9caba;border-radius:5px;background:#fffaf1;color:#52473f;padding:8px;font-size:12px;max-width:230px}
+.nav{background:#fff9ed;border-bottom:1px solid #cdb9a5}
+.nav-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.nav button{flex:1 1 0;min-width:122px;min-height:64px;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 10px;border:0;border-bottom:3px solid transparent;background:transparent;color:#293944;font-weight:800;text-align:left}
+.nav button.on{background:linear-gradient(90deg,#f7e2dd,#f9eaea);color:#793f45;border-bottom-color:#c5777b}
+.nav-icon{font:400 22px Georgia,serif;color:#845f54;flex:0 0 24px;text-align:center}
+.nav-text{display:flex;flex-direction:column;font-size:14px;line-height:1.35;white-space:nowrap}
+.nav-text small{font-size:11px;font-weight:500;color:#776f6d}
+
+/* ===== 首頁主視覺 ===== */
+.hero{position:relative;overflow:hidden;min-height:400px;margin:0 calc(-1*clamp(14px,2.3vw,44px));background:linear-gradient(180deg,#9cc9e0 0%,#cfe6ef 52%,#f6e6cf 100%);border-bottom:7px solid #fffbef;box-shadow:0 8px 30px #685b4930}
+.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;max-width:1220px;margin:0 auto;padding:40px clamp(18px,4vw,60px) 120px}
+.hero-title .eyebrow{color:#3d5d6e}
+.hero-title h1{font:700 clamp(30px,4.4vw,56px)/1.15 Georgia,"Noto Serif TC",serif;color:#1f3a4b;margin:10px 0 8px;text-shadow:0 2px 0 #fff8}
+.hero-title p{margin:0 0 22px;color:#3e5a68;font-size:15px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-btns .btn{font-size:16px;padding:14px 22px}
+.hero-btns .btn.secondary{background:#fffaf0e8}
+.cd{width:230px;background:#fffdf8;border-radius:8px;box-shadow:0 14px 30px #3d4b5a40;text-align:center;overflow:hidden;transform:rotate(2deg)}
+.cd-band{background:var(--rose);color:#fff;font:700 13px Georgia;letter-spacing:3px;padding:9px}
+.cd-perf{height:7px;background:radial-gradient(circle,#dcc6b0 1.5px,transparent 1.8px) 0 0/10px 7px}
+.cd small{display:block;font-size:12px;color:#8d7480;font-weight:800;margin-top:12px}
+.cd strong{display:block;font:900 84px/1 Georgia,serif;color:#cc8191;margin:6px 0 2px}
+.cd span{display:block;font-weight:800;color:#8d7480;padding-bottom:16px}
+
+/* ===== 按鈕、面板、表單 ===== */
+.btn{border:0;color:#fff;border-radius:5px;padding:12px 20px;font-weight:800;background:linear-gradient(135deg,#bf6d62,#914640);box-shadow:0 4px 12px #ba726847}
+.btn small{display:block;font-size:11px;font-weight:500;margin-top:3px}
+.btn.secondary{background:#fff9ed;border:1px solid #cdb69f;color:#745e50;box-shadow:none}
+.btn.blue{background:#4a8eac}.btn.green{background:#71917b}
+.btn.tiny{padding:7px 12px;font-size:12px}
+.miniNav{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.panel{background:#fffaf1;border:1px solid var(--line);border-radius:5px;box-shadow:0 5px 12px #72573a1b;padding:24px;overflow-wrap:anywhere}
+.panel h2,.panel h3{line-height:1.35}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>*{min-width:0}
+.field{display:block;margin:18px 0 8px;font-weight:800;font-size:14px;color:#634f43}
+.field small{display:block;color:#8494a2;font-weight:500;margin-top:4px;font-size:12px}
+.input,.textarea{width:100%;border-radius:4px;border:1px solid #d8c7b2;background:#fffefb;padding:12px;outline:0;color:var(--ink)}
+.textarea{min-height:130px;resize:vertical;font-family:Georgia,system-ui,serif;line-height:1.7}
+.input:focus,.textarea:focus{border-color:#81bacc;box-shadow:0 0 0 3px #dff1f3}
+.step{display:flex;gap:10px;align-items:center;margin:25px 0 14px}
+.step b{background:#be776d;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:0 0 34px}
+.step strong{font-size:19px;font-family:"Noto Serif TC",Georgia,serif;color:#5c443e}
+.step em{font-size:13px;color:#857569;font-style:normal;display:block;margin-top:3px}
+.selector{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{padding:15px;border:2px solid #e3d3bd;border-radius:3px;text-align:center;background:#fff9f0;color:var(--ink);font-weight:800}
+.choice.on{background:#f1e9db;border-color:#b98474}
+.choice span{display:block;font-size:24px;margin-bottom:5px}
+.choice small{display:block;color:#8392a0;font-size:11px}
+.status{padding:13px 16px;border-radius:5px;background:#e9f6f0;color:#527866;font-size:13px;line-height:1.7}
+.status.lock{background:#fff0eb;color:#af7061}
+.notice{margin-top:15px;padding:15px;border-left:4px solid #77b7ad;background:#eef7f2;border-radius:5px;font-size:13px;color:#567f70;line-height:1.75}
+.counter{font-size:13px;font-weight:800;color:#6a9980;margin-top:6px}
+.counter.over{color:#c0392b}
+.warn{color:#b0603f;font-size:12px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.tag{border:1px solid #e1d6c6;background:#fff;color:#617786;border-radius:30px;padding:7px 12px;font-size:12px;cursor:pointer}
+.tag.on{background:#e4f1f4;border-color:#aad4df;color:#367e91}
+.page-banner{margin:2px 0 23px;min-height:150px;display:flex;flex-direction:column;justify-content:center;padding:26px 36px;position:relative;overflow:hidden;border:8px solid #fff9ed;outline:1px solid #d5c5b0;box-shadow:0 5px 18px #745a3930;background:radial-gradient(circle at 92% 22%,#fff3d1 0 34px,transparent 35px),linear-gradient(180deg,transparent 62%,#bcd9e6 62% 70%,#a9cde0 70%) right / 42% 100% no-repeat,linear-gradient(90deg,#fffaf1 58%,#e5f0f4 58%)}
+.page-banner:after{content:"✈  TAIWAN  ·  JAPAN";position:absolute;right:20px;bottom:12px;color:#213f57;text-shadow:0 1px 8px #fffd;font:italic 12px Georgia;letter-spacing:1px}
+.page-banner h1{font:700 clamp(23px,2.5vw,33px) Georgia,"Noto Serif TC","Noto Serif JP",serif;margin:8px 0 4px;color:#3e3c3c;max-width:75%}
+.page-banner p{font-size:14px;color:#6a5d50;margin:0;max-width:75%}
+
+/* ===== 首頁行動卡 ===== */
+.action{max-width:1000px;margin:16px auto 8px;padding:16px 22px;border-radius:5px;background:#fffbf4;border:1px solid #d5bca1;box-shadow:4px 6px 0 #ac907844;display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:center;position:relative}
+.action:before{content:"AIR MAIL   ✈   TAIWAN ⇄ JAPAN";position:absolute;top:-7px;right:14px;letter-spacing:3px;font:9px Georgia,serif;color:#8d7a6b;background:#f5e9d8;padding:0 9px}
+.mailicon{width:74px;height:70px;border-radius:3px;display:grid;place-items:center;font-size:38px;background:repeating-linear-gradient(45deg,#f8e4df 0 7px,#fffaf1 7px 14px,#cf8b84 14px 17px,#fffaf1 17px 24px,#7d9bb2 24px 27px);border:5px solid #fff5e6;box-shadow:0 2px 12px #80644a40;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.action h2{font:700 22px Georgia,"Noto Serif TC",serif;color:#553c36;margin:0 0 4px}
+.action p{font-size:13px;color:#6d6258;margin:3px 0}
+
+/* ===== 撕日曆 ===== */
+.calSection{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:30px;align-items:start;margin:30px 0}
+.padWrap{position:sticky;top:160px}
+.pad{position:relative;padding-top:16px;user-select:none}
+.pad-rings{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;padding:0 36px;z-index:6;pointer-events:none}
+.pad-rings i{width:10px;height:30px;border:3px solid #9f8a7c;border-radius:10px;background:#e9dee1}
+.pad-stack{position:relative;height:340px}
+.pad-under{position:absolute;inset:0;border:1px solid #e3d2c0;border-radius:6px;background:#f7efe3}
+.pad-under.u1{transform:translate(4px,5px)}
+.pad-under.u2{transform:translate(8px,10px);background:#efe4d4}
+.cal-page{position:absolute;inset:0;z-index:3;background:#fffdf8;border:1px solid #dcc6b0;border-radius:6px;box-shadow:0 10px 24px #6e563a2a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 18px 16px;transform-origin:6% 0;cursor:grab;transition:transform .25s;touch-action:none;outline:none}
+.cal-page:focus-visible{box-shadow:0 0 0 3px #81bacc}
+.cal-page.locked{cursor:not-allowed;background:#fbf7f0}
+.cal-page.falling{transition:transform .7s cubic-bezier(.5,0,.8,.6),opacity .7s;transform:translate(50px,420px) rotate(34deg)!important;opacity:0}
+.cal-page.shake{animation:shake .4s}
+@keyframes shake{25%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-1deg)}}
+.cp-band{position:absolute;top:0;left:0;right:0;height:34px;border-radius:6px 6px 0 0;background:var(--rose);color:#fff;font:700 13px Georgia,serif;letter-spacing:3px;display:grid;place-items:center}
+.cp-perf{position:absolute;top:34px;left:0;right:0;height:7px;background:radial-gradient(circle,#dcc6b0 1.5px,transparent 1.8px) 0 0/10px 7px}
+.side-TW .cp-band{background:var(--tw)}.side-JP .cp-band{background:var(--jp)}.side-MEET .cp-band{background:#d9a441}
+.cp-top{font-size:13px;color:#8d7480;font-weight:800;letter-spacing:1px}
+.cp-big{font:900 96px/1.05 Georgia,serif;color:#cc8191;margin:4px 0}
+.side-TW .cp-big{color:#4a8eac}.side-MEET .cp-big{color:#c98d2a;font-size:70px}
+.cp-unit{font-weight:900;color:#8d7480}
+.cp-date{margin-top:10px;font-weight:800;color:#5c4b44}
+.cp-side{margin-top:10px;font-size:12px;border-radius:30px;padding:5px 12px;background:#f5ede2;color:#6d5a4e;font-weight:700}
+.cp-hint{margin-top:14px;font-size:12px;color:#9a8677}
+.cal-page.final{cursor:default}
+.tearRow{display:flex;justify-content:center;margin-top:20px}
+.wl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wl-head h2{margin:4px 0;font:700 24px Georgia,"Noto Serif TC",serif;color:#4c3a34}
+.wl-head h2 small{font-size:14px;color:#8a7a6d;font-weight:500}
+.wl-empty{border:2px dashed #d8c4aa;border-radius:6px;padding:50px 24px;text-align:center;color:#8a786a;line-height:1.9;background:#fffaf1aa}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.pc-click{cursor:pointer;transition:.2s}.pc-click:hover{transform:translateY(-3px)}
+
+/* ===== 明信片 ===== */
+.pcwrap{container-type:inline-size}
+.pc{position:relative;display:grid;gap:14px;padding:14px;background:#fffdf7;border:1px solid #dcc8ae;border-radius:4px;box-shadow:0 6px 16px #6e563a22}
+.pc-left{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.pc-right{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.pc-top,.pc-bottom{grid-template-columns:1fr}
+.pc-left .pc-text,.pc-top .pc-text{order:-1}
+.pc-center{display:block;padding:10px}
+.pc-media{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/3;display:grid;place-items:center;font-size:60px;background:linear-gradient(140deg,#d5e8f2,#b7badc)}
+.pc-left .pc-media,.pc-right .pc-media{aspect-ratio:auto;min-height:230px}
+.pc-center .pc-media{aspect-ratio:auto;min-height:360px}
+.pc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2a2a2a}
+.pc-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#2a2a2a}
+.play{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:18px}
+.meChip{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#52473f}
+#login .modal{max-width:440px;text-align:center}
+.pc-emoji{filter:drop-shadow(0 2px 3px #0003)}
+.m-rain{background:linear-gradient(140deg,#aec6d3,#698da2)}.m-snow{background:linear-gradient(140deg,#e7f2f4,#a0c2d5)}.m-cat{background:linear-gradient(140deg,#f5e5d4,#d2b49c)}.m-food{background:linear-gradient(140deg,#fae5bd,#e2af91)}.m-school{background:linear-gradient(140deg,#dce8d5,#a3b9a7)}.m-sky{background:linear-gradient(140deg,#d5e8f2,#b7badc)}.m-night{background:linear-gradient(140deg,#4d5f86,#22304d)}
+.pc-text{min-width:0;display:flex;flex-direction:column;padding:4px 6px}
+.pc-center .pc-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(84%,470px);max-height:86%;overflow:auto;background:#fffaf0eb;border-radius:4px;padding:16px 18px;box-shadow:0 6px 20px #0003}
+.pc-by{font-size:11px;font-weight:800;color:#9c7a83;letter-spacing:.5px}
+.pc-title{font:700 19px/1.35 Georgia,"Noto Serif TC",serif;color:#3f3432;margin:5px 56px 6px 0}
+.pc-ans{font-size:12px;color:#8a7362;background:#f6ede0;border-radius:3px;padding:5px 9px;margin-bottom:6px}
+.pc-body{font:15px/28px Georgia,"Times New Roman",serif;color:#33414b;margin:0;background:repeating-linear-gradient(transparent 0 27px,#eadfcd 27px 28px);white-space:pre-wrap}
+.pc-center .pc-body{background:none}
+.pc-q{margin-top:10px;background:#f7eee0;color:#784d3c;border-left:3px solid #ba8870;border-radius:3px;padding:9px 11px;font-weight:700;font-size:14px}
+.pc-stamp{position:absolute;top:-9px;right:-7px;z-index:2;width:52px;padding:5px 3px;text-align:center;background:#fff8ec;border:2px dashed #cfa79f;transform:rotate(7deg);box-shadow:0 2px 6px #0002}
+.pc-stamp span{font-size:22px;display:block}
+.pc-stamp small{font:700 8px Georgia;letter-spacing:1px;color:#8c6d62}
+@container (max-width:560px){.pc-left,.pc-right{grid-template-columns:1fr}.pc-left .pc-media,.pc-right .pc-media{aspect-ratio:4/3;min-height:0}.pc-center .pc-media{min-height:400px}}
+
+/* 版面選擇 */
+.layouts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lay{border:2px solid #e3d3bd;background:#fff9f0;border-radius:4px;padding:8px 4px;font-size:11px;color:#6d5a4e;font-weight:700}
+.lay.on{border-color:#b98474;background:#f1e9db}
+.ld{display:grid;gap:3px;width:46px;height:34px;margin:0 auto 6px;padding:3px;border:1px solid #cdb69f;background:#fff}
+.ld b{background:#9fc3d3;border-radius:1px}
+.ld u{background:repeating-linear-gradient(#b9a593 0 2px,transparent 2px 5px);text-decoration:none}
+.ld-left{grid-template-columns:1fr 1fr}.ld-left u{order:-1}
+.ld-right{grid-template-columns:1fr 1fr}
+.ld-top{grid-template-rows:1fr 1.3fr}.ld-top u{order:-1}
+.ld-bottom{grid-template-rows:1.3fr 1fr}
+.ld-center{position:relative;display:block}.ld-center b{position:absolute;inset:3px}.ld-center u{position:absolute;left:12px;right:12px;top:10px;bottom:10px;background-color:#fff}
+
+/* ===== 寄信頁 ===== */
+.envelopeArea{min-height:330px;display:grid;place-items:center;border-radius:4px;background:linear-gradient(180deg,#d7eaf2,#f6e7d2)}
+.envelopeArea button{border:0;background:transparent}
+.envelope{width:270px;height:175px;background:#f9e8cd;border:2px solid #ddb89d;border-radius:7px;position:relative;box-shadow:0 15px 30px #6248356a;transition:.2s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 49.4%,#e9bcae 50%,transparent 50.8%),linear-gradient(-33deg,transparent 49.4%,#e9bcae 50%,transparent 50.8%)}
+.envelopeArea button:hover .envelope{transform:rotate(-3deg) translateY(-9px)}
+.envelope .stamp{position:absolute;right:14px;top:12px;font-size:30px;padding:4px;border:2px dashed #d5aaa7;background:#fff5ec;z-index:1}
+.envelope .who{position:absolute;top:75px;left:22px;font-size:17px;font-weight:900;color:#a77a74;z-index:1}
+.answerBox{margin-top:16px;padding:14px 16px;border-radius:5px;background:#fff4e7;border:1px dashed #d9b99a;color:#6d4c3c;line-height:1.7}
+.answerBox b{font-size:16px}
+.swapList{display:grid;gap:8px;margin-top:10px}
+.swapList button{text-align:left;border:1px solid #e0cdb6;background:#fff;border-radius:4px;padding:9px 12px;color:#5c4b44}
+.swapList small{display:block;color:#8a7a6d}
+.editorGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.previewPanel{position:sticky;top:160px}
+.filePreview img,.filePreview video{max-width:100%;max-height:200px;border-radius:4px;margin-top:8px}
+
+/* ===== 卡片、列表 ===== */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 22px}
+.launch{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:16px;min-height:150px;padding:15px 33px 15px 15px;text-align:left;border:1px solid #dbc2a7;border-radius:5px;box-shadow:0 4px 12px #795e4430;background:linear-gradient(165deg,#fffaf0dd,#fff0dccc);transition:.2s}
+.launch:hover{transform:translateY(-3px);box-shadow:0 12px 26px #654c382e}
+.launch strong{font:700 18px Georgia,"Noto Serif TC",serif;color:#44372e}
+.launch small{display:block;color:#776459;font-size:12px}
+.launch p{margin:7px 0 3px;font-size:12px;color:#756758;line-height:1.55}
+.card-art{width:82px;height:104px;border:7px solid #fff8eb;box-shadow:1px 3px 11px #6f5e4b53;transform:rotate(-3deg);background:center/cover #cfe0e6}
+.card-art{display:grid;place-items:center;font-size:38px}.card-map{background:linear-gradient(160deg,#d6ebe2,#9cc7b4)}.card-map:after{content:'🗺️'}.card-gallery{background:linear-gradient(160deg,#d5e8f2,#8fb9d3)}.card-gallery:after{content:'📷'}.card-book{background:linear-gradient(160deg,#f7e1e5,#d7a5b2)}.card-book:after{content:'🔖'}
+.card-arrow{position:absolute;right:12px;top:12px;color:#9c764a;font-size:20px}
+.sketch-note{border:1px dashed #cbb18d;border-radius:3px;background:#fff5e5;color:#6f5d51;line-height:1.8;padding:14px 20px;font-size:13px}
+.exploreGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.post{border:1px solid var(--line);background:#fffaf1;border-radius:5px;box-shadow:0 5px 12px #72573a1b;overflow:hidden;text-align:left;padding:0;transition:.2s;color:inherit}
+.post:hover{transform:translateY(-3px);box-shadow:0 12px 26px #654c382e}
+.post .pc-media{aspect-ratio:auto;height:150px;font-size:52px;border-radius:0}
+.post-body{padding:14px}
+.post-body small{color:#7e8d9b;font-size:12px}
+.post-body strong{display:block;font-size:15px;margin:5px 0;line-height:1.4}
+.post-body p{font-size:12px;color:#758596;line-height:1.5;margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:28px 0 14px;flex-wrap:wrap}
+.bar h2,.bar h3{margin:0}
+.bar small{color:#82909f;font-size:12px}
+.jumbo{font:900 clamp(26px,3.4vw,40px)/1.27 Georgia,"Noto Serif TC",serif;margin:0 0 13px}
+.jumbo .jp{display:block;font-size:.53em;font-weight:500;color:#8a99a6}
+.pill{display:inline-block;background:#f5f3f0;border-radius:50px;padding:5px 10px;color:#80909d;font-size:11px}
+
+/* ===== 倒數日曆頁 ===== */
+.viewSwitch{display:flex;gap:8px;margin-bottom:18px}
+.weekGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.wk{position:relative;padding:0 0 12px;border:1px solid #dcc6b0;border-radius:6px;background:#fffdf8;text-align:center;color:var(--ink);box-shadow:0 5px 12px #72573a1b;overflow:hidden;transition:.2s}
+.wk:not(:disabled):hover{transform:translateY(-3px)}
+.wk-band{height:30px;display:grid;place-items:center;color:#fff;font:700 13px Georgia;letter-spacing:2px}
+.wk-band.side-TW{background:var(--tw)}.wk-band.side-JP{background:var(--jp)}.wk-band.side-MEET{background:#d9a441}
+.wk-left{font:900 40px/1.1 Georgia,serif;margin-top:8px;color:#5c4b44}
+.wk-left small{font-size:13px}
+.wk-date{font-size:12px;font-weight:800;color:#7b6a5e}
+.wk-thumbs{display:flex;justify-content:center;gap:4px;margin:9px 8px 6px;min-height:30px;flex-wrap:wrap}
+.wk-thumbs span{width:30px;height:30px;border-radius:3px;display:grid;place-items:center;font-size:16px;overflow:hidden;position:relative}
+.wk-thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk-state{font-size:11px;color:#8a7a6d;font-weight:700}
+.wk.current{outline:3px solid #c16a58}
+.wk.torn{background:#f7f0e4}
+.wk:disabled{opacity:.55}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.month{background:#fffdf8;border:1px solid #dcc6b0;border-radius:6px;padding:16px;box-shadow:0 5px 12px #72573a1b}
+.month h3{margin:0 0 10px;font-family:Georgia,"Noto Serif TC",serif;color:#4c3a34}
+.month h3 small{font-size:12px;color:#8a7a6d}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mgrid>b{text-align:center;font-size:12px;color:#7b6a5e;line-height:1.1}
+.mgrid>b small{display:block;font-size:10px;font-weight:500}
+.md{aspect-ratio:1;border-radius:4px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#3e3c3c;padding:0}
+.md i{font-style:normal;font-size:10px;line-height:.8;color:#914640;letter-spacing:-1px}
+.md.off{color:#c5b8a9;background:transparent}
+.md.side-TW{background:#dcebf2}.md.side-JP{background:#f6dde1}.md.side-MEET{background:#f8e7bd}
+.md.future{opacity:.45}
+.md.today{outline:2px solid #914640}
+.md.meet{font-size:17px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:12px;color:#6d5a4e}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+
+/* ===== 地圖 ===== */
+.mapPanel{background:#fffefa;border:1px solid #d4c3a7;border-radius:5px;padding:10px}
+.mapScroll{overflow-x:auto;scrollbar-width:thin}
+.mapSvg{display:block}
+.node{cursor:pointer}.node:hover circle{stroke:#354d60;stroke-width:4}
+.mapCaption{text-align:center;font-size:12px;color:#81909e;line-height:1.6}
+
+/* ===== 老師頁 ===== */
+.teacherTable{width:100%;border-collapse:collapse;font-size:13px}
+.teacherTable th,.teacherTable td{padding:10px 7px;border-bottom:1px solid #edf0ee;text-align:left}
+.teacherTable th{color:#8392a0;font-size:12px}
+.teacherTable tr.cur td{background:#fbeee9}
+.reviewList{display:grid;gap:22px}
+.review{border:1px dashed #d8c4aa;border-radius:6px;padding:16px;background:#fffdf8}
+
+/* ===== 對話框 ===== */
+.modalback{position:fixed;inset:0;background:#263746a1;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modalback.on{display:flex}
+.modal{background:#fffefa;max-width:800px;width:100%;max-height:92vh;overflow:auto;border-radius:8px;padding:26px;position:relative;box-shadow:0 20px 90px #152d4366}
+.close{position:sticky;float:right;top:0;border:0;background:#f3f1ee;border-radius:50%;height:34px;width:34px;font-size:18px;z-index:5}
+.modal .pc-grid{grid-template-columns:1fr}
+
+/* ===== 響應式 ===== */
+@media(max-width:1000px){.calSection{grid-template-columns:1fr}.padWrap{position:static;max-width:340px;margin:0 auto}.editorGrid{grid-template-columns:1fr}.previewPanel{position:static}}
+@media(max-width:850px){.cards3,.exploreGrid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.nav-in button{flex:0 0 auto}}
+@media(max-width:600px){
+ .hero{margin:0 -14px;min-height:0}.hero-flight{display:none}.hero-in{grid-template-columns:1fr;padding:28px 18px 80px;text-align:center}.hero-btns{justify-content:center}.cd{margin:0 auto;width:200px}.cd strong{font-size:64px}
+ .mobile-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:14px 16px;background:#fffbf4;border:1px solid #d5bca1;border-radius:5px}
+ .mobile-hero strong{font:900 34px Georgia,serif;color:#914640}
+ .mobile-hero small{display:block;font-size:11px;color:#7b6a5e}
+ .cards3,.exploreGrid{grid-template-columns:1fr}
+ .action{grid-template-columns:1fr}.mailicon{display:none}
+ .page-banner{padding:20px 18px;background:#fffaf1}.page-banner h1,.page-banner p{max-width:100%}.page-banner:after{display:none}
+ .brand strong{font-size:20px}.brand small{font-size:10px}
+ .role{max-width:46vw}
+ .pc-grid{grid-template-columns:1fr}
+ .layouts{grid-template-columns:repeat(3,1fr)}
+ .panel{padding:17px}
+ .modal{padding:18px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+ <div class="brand" onclick="go('home')"><div class="logo">💌</div><div><strong>Our Growing Stories</strong><small>台日故事旅行 · 台湾と日本のストーリーの旅 · 12/17 → 3/17</small></div></div>
+ <div class="header-right">
+  <span class="meChip" id="meChip" style="display:none"></span>
+  <select class="role" id="demoDate" onchange="changeDate()" aria-label="示範日期"></select>
+  <select class="role" id="role" onchange="changeRole()" aria-label="示範身分">
+   <option value="tw">🇹🇼 台灣學生 · 台湾の生徒</option>
+   <option value="jp">🇯🇵 日本學生 · 日本の生徒</option>
+   <option value="rest">☕ 這輪休息的學生 · お休みの生徒</option>
+   <option value="teacher">👩‍🏫 老師 · 先生</option>
+  </select>
+ </div>
+</div></header>
+
+<div class="nav"><div class="wrap nav-in">
+ <button class="on" data-page="home" onclick="go('home')"><span class="nav-icon">⌂</span><span class="nav-text">首頁<small>ホーム</small></span></button>
+ <button data-page="calendar" onclick="go('calendar')"><span class="nav-icon">▦</span><span class="nav-text">倒數日曆<small>カレンダー</small></span></button>
+ <button data-page="map" onclick="go('map')"><span class="nav-icon">▧</span><span class="nav-text">故事地圖<small>ストーリーマップ</small></span></button>
+ <button data-page="explore" onclick="go('explore')"><span class="nav-icon">▤</span><span class="nav-text">大家的故事<small>みんなのストーリー</small></span></button>
+ <button data-page="book" onclick="go('book')"><span class="nav-icon">♧</span><span class="nav-text">我的書籤<small>わたしのしおり</small></span></button>
+ <button data-page="teacher" onclick="go('teacher')"><span class="nav-icon">✎</span><span class="nav-text">老師管理<small>先生用</small></span></button>
+</div></div>
+
+<main class="wrap">
+<!-- ========== 首頁 ========== -->
+<section class="page on" id="home">
+ <div class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <circle cx="1040" cy="80" r="46" fill="#fff6d8" opacity=".9"/>
+   <g fill="#fff" opacity=".85"><ellipse cx="190" cy="80" rx="70" ry="20"/><ellipse cx="240" cy="66" rx="46" ry="22"/><ellipse cx="760" cy="60" rx="80" ry="18"/><ellipse cx="810" cy="48" rx="44" ry="20"/></g>
+   <path d="M0 300 Q150 280 300 300 T600 300 T900 300 T1200 300 V420 H0Z" fill="#7fb6cf" opacity=".55"/>
+   <path d="M0 330 Q150 312 300 330 T600 330 T900 330 T1200 330 V420 H0Z" fill="#6aa4c0" opacity=".55"/>
+   <path d="M95 392 C92 372 103 352 113 345 C121 350 125 366 122 382 C119 394 110 402 102 404 C97 401 95 397 95 392Z" fill="#8db48f" stroke="#fff" stroke-width="2.5"/>
+   <path d="M1040 395 C1052 382 1066 374 1080 367 C1090 361 1099 351 1106 337 C1110 339 1109 346 1104 355 C1095 372 1081 384 1066 393 C1058 398 1049 402 1042 403Z M1111 332 C1116 323 1123 316 1128 314 C1131 318 1126 326 1118 333Z" fill="#c9a5b8" stroke="#fff" stroke-width="2.5"/>
+   <g class="hero-flight"><path d="M112 340 C330 250 800 250 1090 330" fill="none" stroke="#c16a58" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/><text x="600" y="282" font-size="28" text-anchor="middle">✈️</text></g>
+   <text x="78" y="412" font-size="16" font-weight="700" fill="#2f5260" text-anchor="start" font-family="Georgia">TAIWAN</text>
+   <text x="1132" y="412" font-size="16" font-weight="700" fill="#5b3a4c" text-anchor="end" font-family="Georgia">JAPAN</text>
+  </svg>
+  <div class="hero-in">
+   <div class="hero-title"><span class="eyebrow">12/17 → 3/17 · TAIWAN ⇄ JAPAN</span><h1>Our Growing Stories</h1><p>一週一張明信片，把我們的日常寄到對方手上。<br>毎週1枚のはがきで、わたしたちの毎日を届けよう。</p>
+    <div class="hero-btns"><button class="btn" onclick="go('mail')">✉️ 打開這週的信<small>今週の手紙を開く</small></button><button class="btn secondary" onclick="go('map')">探索五條故事<small>5つのストーリーを見る</small></button></div></div>
+   <div class="cd" aria-label="距離 2027 年 3 月 17 日見面的天數"><div class="cd-band">3 / 17</div><div class="cd-perf"></div><small>距離見面還有 · 会う日まであと</small><strong id="countdown">—</strong><span>天 · 日</span></div>
+  </div>
+ </div>
+ <div class="mobile-hero" style="display:none"><div><small>距離見面還有 · 会う日まであと</small><strong id="countdown2">—</strong> <small style="display:inline">天｜日</small></div><button class="btn" onclick="go('mail')">這週的信<small>今週の手紙</small></button></div>
+ <div class="action" id="homeAction"></div>
+
+ <div class="calSection">
+  <div class="padWrap">
+   <div class="pad">
+    <div class="pad-rings"><i></i><i></i><i></i><i></i></div>
+    <div class="pad-stack">
+     <div id="padUnder"><div class="pad-under u2"></div><div class="pad-under u1"></div></div>
+     <div class="cal-page" id="padPage" tabindex="0" role="button" aria-label="撕下這一頁 · ページをめくる"></div>
+    </div>
+   </div>
+   <div class="tearRow"><button class="btn" id="tearBtn" onclick="tear()">撕下這一頁<small>このページをめくる</small></button></div>
+  </div>
+  <div id="weekLetters"></div>
+ </div>
+
+ <div class="cards3">
+  <button class="launch" onclick="go('map')"><div class="card-art card-map"></div><div><strong>故事地圖</strong><small>ストーリーマップ</small><p>看看故事如何在兩國之間延伸。</p><small>物語が広がっていく道を見よう。</small></div><b class="card-arrow">↗</b></button>
+  <button class="launch" onclick="go('explore')"><div class="card-art card-gallery"></div><div><strong>看看大家的故事</strong><small>みんなのストーリー</small><p>發現遠方朋友的日常片刻。</p><small>遠くの友達の日常をのぞいてみよう。</small></div><b class="card-arrow">↗</b></button>
+  <button class="launch" onclick="go('book')"><div class="card-art card-book"></div><div><strong>我的書籤</strong><small>わたしのしおり</small><p>收藏那些想好好記住的故事。</p><small>心に残った物語を大切に。</small></div><b class="card-arrow">↗</b></button>
+ </div>
+ <div class="sketch-note">✦ 這是可操作的示範網站。右上角可以切換「示範日期」和「身分」，看看不同週次、不同角色會看到什麼。<br>操作できる体験デモです。右上で「日付」と「立場」を切り替えられます。</div>
+</section>
+
+<!-- ========== 倒數日曆 ========== -->
+<section class="page" id="calendar">
+ <div class="page-banner"><span class="eyebrow">COUNTDOWN · 13 WEEKS</span><h1>一週撕一頁，撕到見面那天</h1><p>1週間に1枚めくって、会える日まで</p></div>
+ <div class="viewSwitch"><button class="tag on" id="vWeek" onclick="calView='week';renderCalendar()">🗓 週曆 · 週ごと</button><button class="tag" id="vMonth" onclick="calView='month';renderCalendar()">📅 月曆 · 月ごと</button></div>
+ <div class="legend"><span style="--c:#4a8eac">台灣寫信週 · 台湾が書く週</span><span style="--c:#c8737b">日本寫信週 · 日本が書く週</span><span style="--c:#d9a441">見面週 · 会う週</span></div>
+ <div id="calBody"></div>
+ <p class="hint">點任何已經到的週次，就能看那一週全部的明信片；還沒到的週次會鎖住。<br>過ぎた週を押すと、その週の手紙をすべて見られます。</p>
+</section>
+
+<!-- ========== 寄信 ========== -->
+<section class="page" id="mail">
+ <div class="page-banner"><span class="eyebrow">LETTER</span><h1>遠方寄來的一封信</h1><p>遠くから届いた手紙</p></div>
+ <div id="mailMsg"></div>
+ <div id="mailFlow">
+  <div class="step"><b>1</b><div><strong>先打開這週收到的信</strong><em>まず、今週届いた手紙を開こう</em></div></div>
+  <div class="panel" id="mailUnopened"><div class="envelopeArea"><button onclick="openEnvelope()" aria-label="打開信封"><div class="envelope"><span class="stamp">🌸</span><span class="who" id="mailWho">TO YOU</span></div><p style="margin-top:23px;color:#aa7d82;font-weight:800">點擊信封，看看誰寄了什麼！<br><small>封筒を押して、届いた手紙を見よう！</small></p></button></div></div>
+  <div id="mailOpened" style="display:none">
+   <div class="panel" id="letterPost"></div>
+   <div class="editorGrid">
+    <div class="panel">
+     <div class="step" style="margin-top:0"><b>2</b><div><strong>換你寄一張明信片</strong><em>次はあなたの番！</em></div></div>
+     <div class="selector"><button class="choice on" id="photoChoice" onclick="pickType('photo')"><span>📷</span>照片<small>写真</small></button><button class="choice" id="videoChoice" onclick="pickType('video')"><span>🎬</span>影片<small>動画（20秒以内）</small></button></div>
+     <label class="field" for="file">選擇檔案 · ファイルを選ぶ<small id="fileTip"></small></label>
+     <input accept="image/*" class="input" id="file" onchange="fileChosen()" type="file">
+     <div class="hint" id="fileInfo"></div>
+     <label class="field">文字要放在哪裡？· 文字の位置<small>就像明信片，你可以自己決定版面。はがきのように、配置を選べます。</small></label>
+     <div class="layouts" id="layouts"></div>
+     <label class="field" for="title">標題（選填）· タイトル（任意）</label>
+     <input class="input" id="title" maxlength="40" placeholder="e.g. My Morning Train" oninput="draft.title=this.value;renderPreview()">
+     <label class="field" for="storyText">用英文回答問題 · 英語で答えよう<small id="textTip"></small></label>
+     <textarea class="textarea" id="storyText" placeholder="Write your answer in English..." oninput="draft.text=this.value;updateCount()"></textarea>
+     <div class="counter" id="wordCount">0 / 100 words</div><div class="warn" id="centerWarn"></div>
+     <label class="field">主題（可複選）· テーマ（複数OK）</label>
+     <div class="chips" id="tagPicker"></div>
+     <div class="step" style="margin-bottom:10px"><b>3</b><div><strong>留下一個新問題</strong><em>次の人に質問を残そう</em></div></div>
+     <input class="input" id="nextQuestion" placeholder="What would you like to ask next?" oninput="draft.q=this.value;renderPreview()">
+     <button class="btn secondary tiny" style="margin-top:8px" onclick="inspireQ()">💡 給我靈感 · ヒント</button>
+     <div class="miniNav"><button class="btn secondary" onclick="alert('草稿已保留（示範版只保留到重新整理前）。\n下書きを保存しました（デモ版はページ更新まで）。')">儲存草稿<small>下書きを保存</small></button><button class="btn" id="submitBtn" onclick="submitStory()">確認送出<small>確認して投稿</small></button></div>
+     <p class="hint">送出後會先給老師確認，再寄給下一位同學。下一位同學「開始回覆」前，你都可以修改。<br>先生が確認してから届きます。次の人が返信を書き始めるまでは編集できます。</p>
+    </div>
+    <div class="panel previewPanel"><div class="subtitle" style="font-weight:800;color:#a36d54;margin-bottom:12px">👀 預覽 · プレビュー</div><div id="preview"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ========== 送出完成 ========== -->
+<section class="page" id="complete">
+ <div class="page-banner"><span class="eyebrow">BON VOYAGE</span><h1>你的明信片，正在旅行</h1><p>あなたの物語が旅に出ました</p></div>
+ <div class="panel" style="text-align:center;padding:34px 20px">
+  <div style="font-size:70px">💌 ✨</div>
+  <h1 class="jumbo" style="margin-top:12px">送出成功！<span class="jp">送信しました！</span></h1>
+  <div class="status" id="editStatus" style="max-width:640px;margin:20px auto"></div>
+  <div class="miniNav" style="justify-content:center"><button class="btn secondary" onclick="editMine()">修改剛才的作品<small>投稿を編集する</small></button><button class="btn secondary" id="lockDemoBtn" onclick="lockDemo()">模擬：下一位開始回覆<small>次の人が書き始めた状態</small></button></div>
+  <p class="muted" style="margin-top:28px">這週的任務完成了！想看看大家的分享或延伸別人的故事，完全自由。<br>今週の課題は完了です。ほかの投稿への返信は自由です。</p>
+  <div class="miniNav" style="justify-content:center"><button class="btn blue" onclick="go('explore')">看看其他人的故事<small>ほかのストーリーを見る</small></button><button class="btn secondary" onclick="go('home')">回到首頁<small>ホームに戻る</small></button></div>
+ </div>
+</section>
+
+<!-- ========== 故事地圖 ========== -->
+<section class="page" id="map">
+ <div class="page-banner"><span class="eyebrow">OUR STORY MAP</span><h1>故事從這裡延伸</h1><p>物語はここから広がる</p></div>
+ <h1 class="jumbo">五條故事，一週一週長大。<span class="jp">5つのストーリーが、1週ずつ育っていきます。</span></h1>
+ <div class="hint" style="margin-bottom:14px">每一欄是一週，藍色欄台灣寫、粉色欄日本寫。彩色線是五條接力主線，虛線小圓點是大家自由延伸的支線。地圖可以左右滑動。<br>1列が1週間です。色の線は5つのリレー、点線の小さな丸は自由な返信です。左右にスクロールできます。</div>
+ <div class="mapPanel"><div class="mapScroll" id="mapScroll"><svg class="mapSvg" id="mapSvg" role="img" aria-label="五條故事與支線地圖"></svg></div><p class="mapCaption">點選圓點，打開明信片與它的支線 · 丸を押すと、手紙とその続きが見られます</p></div>
+ <div class="bar"><div><h2>連續翻看一條故事</h2><small>ひとつのストーリーを順番に見る</small></div></div>
+ <div class="panel">
+  <select class="input" id="journeySelect" onchange="playerIndex=0;renderPlayer()" style="max-width:290px"><option value="0">🌸 故事 1 · ストーリー 1</option><option value="1">☀️ 故事 2 · ストーリー 2</option><option value="2">🌿 故事 3 · ストーリー 3</option><option value="3">🌊 故事 4 · ストーリー 4</option><option value="4">✨ 故事 5 · ストーリー 5</option></select>
+  <div id="player" style="margin-top:15px"></div>
+  <div class="miniNav"><button class="btn secondary" onclick="playerStep(-1)">← 上一篇<small>前へ</small></button><button class="btn blue" onclick="playerStep(1)">下一篇 →<small>次へ</small></button><button class="btn secondary" id="playBtn" onclick="autoplayToggle()">▶ 連續播放<small>連続再生</small></button></div>
+ </div>
+</section>
+
+<!-- ========== 大家的故事 ========== -->
+<section class="page" id="explore">
+ <div class="page-banner"><span class="eyebrow">EVERYDAY MOMENTS</span><h1>打開別人的生活片刻</h1><p>誰かの日常をのぞいてみよう</p></div>
+ <input class="input" id="search" oninput="renderExplore()" placeholder="搜尋姓名、食物、貓、天氣…／名前・食べ物・猫・天気…／name, food, cat…">
+ <div class="chips" id="filters" style="margin:14px 0"></div>
+ <div class="hint" id="searchResult"></div>
+ <div class="exploreGrid" id="exploreGrid" style="margin-top:16px"></div>
+</section>
+
+<!-- ========== 書籤 ========== -->
+<section class="page" id="book">
+ <div class="page-banner"><span class="eyebrow">MEMORY BOOK</span><h1>把喜歡的回憶夾進書裡</h1><p>心に残った物語をしおりに</p></div>
+ <p class="muted">喜歡的明信片可以收藏在這裡，不需要得分或排名。<br>好きな手紙をここに保存できます。点数やランキングはありません。</p>
+ <div class="exploreGrid" id="bookGrid"></div>
+</section>
+
+<!-- ========== 老師 ========== -->
+<section class="page" id="teacher">
+ <div class="page-banner"><span class="eyebrow">TEACHER DESK</span><h1>讓每封信都順利抵達</h1><p>一通一通の手紙が届くように</p></div>
+ <div class="panel"><h2>📮 待審核的信 · 確認待ち</h2><p class="muted">學生送出後先到這裡。老師可以修改「下一個問題」，確認照片與影片沒問題再寄出。<br>生徒の投稿はまずここに届きます。次の質問は編集できます。</p><div class="reviewList" id="reviewList"></div></div>
+ <div class="panel" style="margin-top:18px"><h2 id="weekTitle">本週進度 · 今週の進み具合</h2><div style="overflow-x:auto"><table class="teacherTable" id="weekTable"></table></div></div>
+ <div class="panel" style="margin-top:18px">
+  <h2>台灣學生輪值表 · 台湾の生徒の当番表</h2>
+  <div class="notice">🇹🇼 台灣：第 1、3、5、7、9、11 週寫信，每次 8 人中 5 人（6 人各 4 次、2 人各 3 次）<br>🇯🇵 日本：第 2、4、6、8、10、12 週寫信，5 人每次都寫（各 6 次）<br>🎉 第 13 週（3/11–3/17）：見面週，不寫信<br><br>⚠️ 1 月底到 2 月可能碰到台灣寒假、農曆新年和日本的期末考，請和日方老師對照兩校行事曆，必要時把那幾週改成「自由分享週」或延後。<br>1月下旬〜2月は台湾の冬休み・旧正月、日本の学年末試験と重なる可能性があります。両校の予定に合わせて調整してください。</div>
+  <div style="overflow-x:auto;margin-top:14px"><table class="teacherTable" id="schedule"></table></div>
+ </div>
+</section>
+</main>
+
+<div class="modalback" id="login"><div class="modal">
+ <div style="font-size:48px">💌</div><h2 style="font-family:Georgia,serif;margin:6px 0">Our Growing Stories</h2>
+ <p class="muted">請輸入老師給的通行碼<br>先生からもらったパスコードを入力してください</p>
+ <div id="lgStep1"><input class="input" id="lgCode" type="password" autocomplete="off" placeholder="通行碼 · パスコード" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn" style="margin-top:12px;width:100%" onclick="doLogin()">進入 · 入る</button></div>
+ <div id="lgStep2" style="display:none"><label class="field">你是誰？· あなたは誰？</label><select class="input" id="lgWho"></select><button class="btn" style="margin-top:12px;width:100%" onclick="pickWho()">確定 · OK</button></div>
+ <p class="hint" id="lgMsg"></p>
+</div></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()" aria-label="關閉">×</button><div id="modalContent"></div></div></div>
+
+<script>
+/* ================= 連線設定 =================
+   把 Apps Script 部署後拿到的「網頁應用程式網址」貼在下面引號裡。
+   留空白 = 示範模式（用假資料，可以切換日期和身分）。 */
+const API_URL='https://script.google.com/macros/s/AKfycbyX1r26VjmF5wuT6qfsaiZ24aKDBogRyd-kiHupiGOc5ErI9WM6gY9H7irIcJ7Ubam4/exec';
+const LIVE=!!API_URL;
+let auth=null,serverWeek=0,NAMES={};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= 基本工具 ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const DAY=864e5;
+const START=new Date('2026-12-17T00:00:00+08:00');   // 第一週開始
+const MEET=new Date('2027-03-17T00:00:00+08:00');    // 見面日
+const weekStart=w=>new Date(START.getTime()+(w-1)*7*DAY);
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const weekRange=w=>`${md(weekStart(w))} – ${md(new Date(weekStart(w).getTime()+6*DAY))}`;
+const sameDay=(a,b)=>a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const postmark=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+const words=t=>{t=(t||'').trim();return t?t.split(/\s+/).length:0};
+const MAXW=100;
+
+/* 示範日期：0 = 真實今天，1–13 = 模擬第幾週 */
+let demoWeek=5;
+const today=()=>LIVE?new Date():demoWeek?new Date(weekStart(demoWeek).getTime()+DAY+10*3600e3):new Date();
+function curWeek(){if(LIVE)return serverWeek;const t=today();if(t<START)return 0;return Math.min(13,Math.floor((t-START)/(7*DAY))+1)}
+const side=w=>w>=13?'MEET':(w%2===1?'TW':'JP');
+const sideLabel=w=>({TW:'🇹🇼 台灣寫信週 · 台湾が書く週',JP:'🇯🇵 日本寫信週 · 日本が書く週',MEET:'🎉 見面週 · 会う週'})[side(w)];
+
+/* 台灣學生輪值：6 輪 × 5 人（TW01–TW06 各 4 次，TW07、TW08 各 3 次） */
+const ROUNDS=[[1,2,3,4,5],[6,7,8,1,2],[3,4,5,6,7],[8,1,2,3,4],[5,6,7,8,1],[2,3,4,5,6]];
+const writer=(w,r)=>side(w)==='TW'?'TW0'+ROUNDS[(w+1)/2-1][r]:'JP0'+(((w/2-1)+r)%5+1);
+
+/* ================= 題目與主題 ================= */
+const OPEN=['What does your town look like today?','How do you get to school?','Who is waiting for you at home?','What made you smile this week?','How do you spend your Sunday?'];
+const BANK=[
+ ['What is your favorite place in your town?','你家附近最喜歡的地方？','町でいちばん好きな場所は？'],
+ ['What do you eat for breakfast?','你早餐吃什麼？','朝ごはんは何を食べる？'],
+ ['What is in your school bag?','你的書包裡有什麼？','かばんの中には何がある？'],
+ ['What do you do on rainy days?','下雨天你都做什麼？','雨の日は何をする？'],
+ ['What is a sound you hear every day?','你每天都會聽到的聲音？','毎日聞こえる音は？'],
+ ['What is your favorite snack?','你最喜歡的零食？','好きなおやつは？'],
+ ['What do you want to show us when we meet?','見面時你想帶我們看什麼？','会ったら何を見せたい？'],
+ ['What does your classroom look like?','你的教室長什麼樣子？','教室はどんな感じ？'],
+ ['What makes you laugh?','什麼事會讓你笑？','何で笑う？'],
+ ['What is a small thing you love?','你很喜歡的一個小東西？','大好きな小さなものは？']];
+const TAGS={Food:['🍡 食物 · 食べ物','食物 吃 早餐 零食 食べ物 ごはん おやつ'],Pets:['🐈 寵物 · ペット','寵物 貓 狗 ペット 猫 犬'],Weather:['🌦 天氣 · 天気','天氣 下雨 雪 天気 雨'],School:['🏫 學校 · 学校','學校 上學 社團 学校 通学 部活'],Family:['🏠 家庭 · 家族','家庭 家人 家族'],Feelings:['💛 心情 · 気持ち','心情 開心 休息 気持ち'],Music:['🎵 音樂 · 音楽','音樂 歌 音楽 歌'],Town:['🏙 城市 · 町','城市 小鎮 港口 夜景 町 夜']};
+
+/* ================= 示範資料（第 1–4 週） ================= */
+let posts=[
+// 第 1 週：台灣開場（TW01–TW05）
+{id:'a0',route:0,week:1,by:'TW01',country:'TW',layout:'right',title:'Rainy Days in Keelung',emoji:'🌧️',media:'rain',tags:['Weather','Town'],text:'It has been raining in Keelung for a whole week. The streets shine at night, and the harbor looks grey and quiet. I love my city, but I really miss the sunshine!',q:'What is the weather like in your town?'},
+{id:'b0',route:1,week:1,by:'TW02',country:'TW',layout:'left',title:'The Way to School',emoji:'🚲',media:'school',tags:['School'],text:'I ride my bike past a small park on my way to school. The morning air is fresh, and I often see old people doing exercises together.',q:'How do you go to school?'},
+{id:'c0',route:2,week:1,by:'TW03',country:'TW',layout:'center',title:'My Cat at Home',emoji:'🐈',media:'cat',tags:['Pets','Family'],text:'This is Mochi. She waits for me by the window every day.',q:'Do you have a pet?'},
+{id:'d0',route:3,week:1,by:'TW04',country:'TW',layout:'bottom',title:'After the Rain',emoji:'🌈',media:'sky',tags:['Weather','Feelings'],text:'Yesterday I saw a rainbow after the rain. I stopped walking and took a photo because the sky looked so peaceful.',q:'What made you smile recently?'},
+{id:'e0',route:4,week:1,by:'TW05',country:'TW',layout:'top',title:'My Quiet Sunday',emoji:'📚',media:'school',tags:['Feelings'],text:'On Sunday afternoons I like reading a book and drinking bubble tea at home. It is my favorite quiet time before a new school week.',q:'How do you relax on weekends?'},
+// 第 2 週：日本
+{id:'a1',route:0,week:2,by:'JP01',country:'JP',layout:'bottom',title:'Our First Snow',emoji:'❄️',media:'snow',tags:['Weather','School'],text:'It is snowing here! The town looks white and beautiful, but walking to school is really cold. I always wear a warm scarf in winter.',q:'What do you like eating when it is cold?'},
+{id:'b1',route:1,week:2,by:'JP02',country:'JP',layout:'right',title:'My Morning Train',emoji:'🚃',media:'school',tags:['School','Music'],text:'I take a train to school every morning. I listen to music and watch the rice fields outside the window.',q:'What music do you listen to?'},
+{id:'c1',route:2,week:2,by:'JP03',country:'JP',layout:'left',title:'A Cat on My Desk',emoji:'🐱',media:'cat',tags:['Pets','School'],text:'I have a cat too! His name is Kuro. He likes sitting on my notebook, especially when I need to study for a test.',q:'What does your pet like doing?'},
+{id:'d1',route:3,week:2,by:'JP04',country:'JP',layout:'right',title:'A Small Happy Moment',emoji:'🌸',media:'sky',tags:['Feelings'],text:'I saw pretty flowers on my way home today. They made me feel better after a long day at school.',q:'What do you do when you feel tired?'},
+{id:'e1',route:4,week:2,by:'JP05',country:'JP',layout:'top',title:'Weekend Music',emoji:'🎧',media:'sky',tags:['Music','Feelings'],text:'On weekends I listen to music by my window. I also practice the piano a little. It helps me relax after a busy school week.',q:'Where is your favorite place to relax?'},
+// 第 3 週：台灣（TW06,07,08,01,02）
+{id:'a2',route:0,week:3,by:'TW06',country:'TW',layout:'left',title:'A Warm Bowl',emoji:'🍡',media:'food',tags:['Food','Family'],text:'When it is cold, my family eats sweet rice balls in red bean soup. They are soft and sweet, and I always feel warm and happy after eating them.',q:'What food reminds you of home?'},
+{id:'b2',route:1,week:3,by:'TW07',country:'TW',layout:'bottom',title:'Songs on the Bus',emoji:'🎵',media:'sky',tags:['Music','School'],text:'I listen to Taiwanese pop songs on the bus. Some songs are in Taiwanese, not Mandarin! I can share my favorite song with you when you come.',q:'What do you do after school?'},
+{id:'c2',route:2,week:3,by:'TW08',country:'TW',layout:'right',title:"My Dog's Favorite Game",emoji:'🐶',media:'cat',tags:['Pets'],text:'My dog Lucky loves playing ball in the park. He runs very fast, but he never brings the ball back to me!',q:'What is your favorite snack?'},
+{id:'d2',route:3,week:3,by:'TW01',country:'TW',layout:'center',title:'Night Market Walk',emoji:'🏮',media:'night',tags:['Food','Feelings','Town'],text:'When I feel tired, I walk to the night market with my friends. The smell of food makes me happy again.',q:'What sound do you hear every day?'},
+{id:'e2',route:4,week:3,by:'TW02',country:'TW',layout:'right',title:'The Harbor at Night',emoji:'⚓',media:'night',tags:['Town','Feelings'],text:'My favorite place to relax is the harbor in Keelung. At night the lights shine on the water, and I can hear the ships. It is very calm there.',q:'What does your town look like at night?'},
+// 第 4 週：日本
+{id:'a3',route:0,week:4,by:'JP02',country:'JP',layout:'right',title:'Dinner at Home',emoji:'🍛',media:'food',tags:['Food','Family'],text:'Curry rice reminds me of home. My family eats together on weekends, and we talk about our school days. It is a small moment I really enjoy.',q:'What do you usually do after school?'},
+{id:'b3',route:1,week:4,by:'JP03',country:'JP',layout:'left',title:'Club Activities',emoji:'🎺',media:'school',tags:['School','Music'],text:'After school I practice with the brass band club. I play the trumpet. We have a concert in February, so we practice every day!',q:'Do you have club activities?'},
+{id:'c3',route:2,week:4,by:'JP04',country:'JP',layout:'top',title:'Melon Bread',emoji:'🍈',media:'food',tags:['Food'],text:'My favorite snack is melon bread from the convenience store. It is sweet and crispy outside.',q:'What do you buy at a convenience store?'},
+{id:'d3',route:3,week:4,by:'JP05',country:'JP',layout:'bottom',title:'The School Chime',emoji:'🔔',media:'school',tags:['School'],text:'Every day I hear the school chime. Many Japanese schools play the same melody. In the real version, this card would be a 10-second video with the sound!',q:'What sound reminds you of your school?'},
+{id:'e3',route:4,week:4,by:'JP01',country:'JP',layout:'right',title:'Our Town at Night',emoji:'🌌',media:'night',tags:['Town'],text:'My town is very quiet at night. I can see many stars, and the vending machines glow on the dark streets.',q:'What do you want to do with us in Taiwan?'},
+// 自由支線
+{id:'br1',route:2,week:2,by:'TW07',country:'TW',layout:'bottom',title:'A Cat I Met Today',emoji:'🐈‍⬛',media:'cat',tags:['Pets'],text:'Your story about Kuro made me smile. I saw this cat on my way home and thought about your story.',q:'',parent:'c1',main:false},
+{id:'br2',route:2,week:3,by:'JP05',country:'JP',layout:'bottom',title:'Another Cat Story',emoji:'🐾',media:'cat',tags:['Pets'],text:'That cat is so cute! There is a friendly cat near my house too. It often comes to say hello.',q:'',parent:'br1',main:false},
+{id:'br3',route:2,week:2,by:'TW08',country:'TW',layout:'bottom',title:'My Dog Loves Cats',emoji:'🐶',media:'cat',tags:['Pets'],text:'I saw your cat photo and remembered my dog. He always wants to be friends with the cats outside.',q:'',parent:'c0',main:false},
+{id:'br4',route:4,week:4,by:'JP03',country:'JP',layout:'bottom',title:'I Want to See the Harbor!',emoji:'🚢',media:'night',tags:['Town'],text:'The harbor looks so beautiful at night. Please take us there in March!',q:'',parent:'e2',main:false}
+];
+// 補上主線的「上一封」、回答的題目與日期
+(function(){const chain=[['a0','a1','a2','a3'],['b0','b1','b2','b3'],['c0','c1','c2','c3'],['d0','d1','d2','d3'],['e0','e1','e2','e3']];
+ chain.forEach(c=>c.forEach((id,i)=>{const p=byId(id);p.main=true;p.parent=i?c[i-1]:null}));
+ posts.forEach(p=>{if(p.main){const par=byId(p.parent);p.answering=par?par.q:OPEN[p.route]}p.date=new Date(weekStart(p.week).getTime()+((p.route+(p.main?0:3))%7)*DAY)})})();
+function byId(id){return posts.find(p=>p.id===id)}
+const byLabel=p=>p.virtual?'兩校老師 · 先生たち':`${p.by}${NAMES[p.by]?' '+NAMES[p.by]:''} · ${p.country==='JP'?'日本':'台灣'}`;
+const visible=()=>posts.filter(p=>p.week<=curWeek());
+
+/* ================= 狀態 ================= */
+let role='tw',pending=[],bookmarks=['c0'],torn=new Set(),shownWeek=null,filter='All',playerIndex=0,autoplay=null,calView='week',opened=false,editing=false;
+let draft=newDraft();
+function newDraft(){return{blob:null,fileId:'',url:null,mime:null,type:'photo',layout:'bottom',title:'',text:'',q:'',tags:[],answerQ:null,submittedPid:null}}
+
+/* ================= 明信片 ================= */
+function mediaHTML(p,mini){let real='';
+ if(p.fileId){const isV=(p.mimeType||p.mediaMime||p.mime||'').startsWith('video/'),th=`https://drive.google.com/thumbnail?id=${encodeURIComponent(p.fileId)}&sz=w${mini?600:1600}`;
+  real=isV?(mini?`<img src="${th}" alt="" onerror="this.remove()"><span class="play">▶</span>`:`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`):`<img src="${th}" alt="" loading="lazy">`;
+  return `<div class="pc-media m-${p.media||'sky'}">${real}</div>`}
+ if(p.mediaUrl){real=p.mediaMime&&p.mediaMime.startsWith('video/')?(mini?`<video src="${p.mediaUrl}" muted playsinline preload="metadata"></video>`:`<video src="${p.mediaUrl}" controls playsinline preload="metadata"></video>`):`<img src="${p.mediaUrl}" alt="">`}
+ return `<div class="pc-media m-${p.media||'sky'}">${real||`<span class="pc-emoji">${p.emoji||'✉️'}</span>`}</div>`}
+function postcard(p,mini){const lay=p.layout||'bottom',jp=p.country==='JP';
+ return `<div class="pcwrap"><article class="pc pc-${lay}"><div class="pc-stamp"><span>${p.virtual?'✉️':jp?'🇯🇵':'🇹🇼'}</span><small>${p.virtual?'HELLO':jp?'JAPAN':'TAIWAN'}</small></div>${mediaHTML(p,mini)}<div class="pc-text"><div class="pc-by">${esc(byLabel(p))}${p.date?' · '+postmark(p.date):''}</div><h3 class="pc-title">${esc(p.title)}</h3>${p.answering?`<div class="pc-ans">↩ ${esc(p.answering)}</div>`:''}<p class="pc-body">${esc(p.text)}</p>${p.q?`<div class="pc-q">💬 ${esc(p.q)}</div>`:''}</div></article></div>`}
+function miniPost(p){return `<button class="post" onclick="openPost('${p.id}')">${mediaHTML(p,true)}<div class="post-body"><small>${esc(byLabel(p))} · W${p.week}${p.main?'':' · 🌱'}</small><strong>${esc(p.title)}</strong><p>${esc(p.text.slice(0,90))}${p.text.length>90?'…':''}</p></div></button>`}
+
+/* ================= 導覽 ================= */
+function go(id){document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===id));document.querySelectorAll('.nav button').forEach(e=>e.classList.toggle('on',e.dataset.page===id));window.scrollTo(0,0);
+ if(id==='map'){renderMap();renderPlayer()}if(id==='explore')renderExplore();if(id==='book')renderBook();if(id==='mail')renderMail();if(id==='complete')renderComplete();if(id==='calendar')renderCalendar();if(id==='teacher')renderTeacher();if(id==='home')renderHome()}
+function changeRole(){role=$('role').value;draft=newDraft();opened=false;editing=false;resetForm();renderHome();go('home')}
+function changeDate(){demoWeek=Number($('demoDate').value);const cw=curWeek();torn=new Set();for(let w=1;w<cw;w++)torn.add(w);shownWeek=cw>1?cw-1:null;opened=false;editing=false;renderAll()}
+function renderAll(){countDays();renderHome();renderPad();renderWeekLetters();const on=document.querySelector('.page.on').id;go(on==='complete'?'home':on)}
+function countDays(){const d=Math.max(0,Math.ceil((MEET-today())/DAY));$('countdown').textContent=d;$('countdown2').textContent=d}
+function fillDateSelect(){let h='<option value="0">📅 真實今天 · 今日</option>';for(let w=1;w<=13;w++)h+=`<option value="${w}">📅 示範：第 ${w} 週（${md(weekStart(w))}）</option>`;$('demoDate').innerHTML=h;$('demoDate').value=demoWeek}
+
+/* ================= 這週我該做什麼 ================= */
+function opening(r){return{id:'open'+r,virtual:true,route:r,week:0,by:'',country:'TW',layout:'bottom',title:"Let's Begin! · はじめよう！",emoji:'✉️',media:'sky',text:'Hello! This is the first letter of our story. Answer the question below with a photo or a short video, then leave a new question for your friend.',q:OPEN[r]}}
+function letterFor(r,w){if(w===1)return opening(r);const arr=posts.filter(p=>p.main&&p.route===r&&p.week<w).sort((a,b)=>b.week-a.week);return arr[0]||opening(r)}
+function findMine(){if(LIVE)return [...pending,...posts].find(p=>p.main&&p.by===auth.me&&p.week===curWeek())||null;if(!draft.submittedPid)return null;return pending.find(x=>x.pid===draft.submittedPid)||posts.find(x=>x.pid===draft.submittedPid)||null}
+function task(){const w=curWeek(),s=side(w);
+ if(role==='teacher')return{state:'teacher',w};
+ if(w===0)return{state:'before',w};
+ if(w>=13)return{state:'meet',w};
+ if(role==='rest')return{state:'rest',w};
+ const mine=role==='tw'?'TW':'JP';
+ if(s!==mine)return{state:'other',w,s};
+ if(LIVE){const r=[0,1,2,3,4].find(r=>writer(w,r)===auth.me);if(r===undefined)return{state:'rest',w};
+  const sub=findMine();
+  if(sub&&sub.status!=='rejected')return{state:sub.status==='approved'?'sent':'pending',w,r:sub.route,who:auth.me,letter:letterFor(sub.route,w),item:sub};
+  return{state:'todo',w,r,who:auth.me,letter:letterFor(r,w),item:sub||null,rejected:!!sub}}
+ const sub=findMine();
+ if(sub&&sub.week===w)return{state:posts.includes(sub)?'sent':'pending',w,r:sub.route,who:sub.by,letter:letterFor(sub.route,w),item:sub};
+ for(let r=0;r<5;r++){if(!posts.some(p=>p.main&&p.route===r&&p.week===w)&&!pending.some(p=>p.main&&p.route===r&&p.week===w))return{state:'todo',w,r,who:writer(w,r),letter:letterFor(r,w)}}
+ return{state:'alldone',w}}
+
+function renderHome(){countDays();const t=task(),w=t.w;let d;
+ const from=t.letter?(t.letter.virtual?['老師','先生']:t.letter.country==='JP'?['日本','日本']:['台灣','台湾']):['',''];
+ switch(t.state){
+  case 'todo':d=w===1?['💌','第一週，由你寫下故事的第一封信！','第1週、物語の最初の手紙を書こう！',`${t.who}，老師已經準備好第一個問題了。`,`${t.who}さん、最初の質問が届いています。`,'打開我的信封','手紙を開く','mail']:['💌',`你收到一封來自${from[0]}的信！`,`${from[1]}から手紙が届いています！`,`${t.who}，第 ${w} 週輪到你接力。`,`${t.who}さん、第${w}週はあなたの番です。`,'打開我的信封','手紙を開く','mail'];break;
+  case 'pending':d=['📮','你的信正在等老師確認','先生の確認を待っています','老師確認後就會寄出。下一位開始回覆前，你都可以修改。','次の人が書き始めるまで編集できます。','查看我的信','自分の手紙を見る','mail'];break;
+  case 'sent':d=['✅','你的信已經寄出了！','手紙が届きました！',t.item.locked?'下一位已經開始回覆，信已鎖定。':'下一位開始回覆前，都還能修改。',t.item.locked?'次の人が書き始めたので、編集できません。':'次の人が書き始めるまで編集できます。','看看大家的故事','みんなのストーリー','explore'];break;
+  case 'alldone':d=['✅','這週的五封信都寄出了','今週の5通はすべて届きました','撕開日曆，看看大家寫了什麼吧！','カレンダーをめくってみよう！','看大家的故事','みんなのストーリー','explore'];break;
+  case 'other':{const nx=w+1<13?`下週（第 ${w+1} 週）輪到你！`:'下週就見面了！',nxj=w+1<13?`来週（第${w+1}週）はあなたの番です。`:'来週はいよいよ会えます！';d=['🌿',`這週輪到${t.s==='TW'?'台灣':'日本'}同學寫信`,`今週は${t.s==='TW'?'台湾':'日本'}の番です`,nx,nxj,'看看大家的故事','みんなのストーリー','explore'];break}
+  case 'rest':d=['🌿','這輪你可以休息，看看大家的故事吧！','今回はお休み。みんなのストーリーを見よう！','沒有正式任務，想延伸任何一張明信片都可以。','課題はありません。気になる投稿には自由に返信できます。','看看大家的分享','みんなの投稿を見る','explore'];break;
+  case 'before':d=['📅','12/17 故事旅行出發！','12/17 スタート！','第一週由台灣同學寫第一封信，之後兩國每週輪流。','第1週は台湾が最初の手紙を書き、その後は毎週交互に。','看看倒數日曆','カレンダーを見る','calendar'];break;
+  case 'meet':d=['🎉','3/17 終於要見面了！','3/17、ついに会えます！','把想帶對方去的地方準備好吧。','会ったら行きたい場所を考えておこう。','回顧所有故事','すべてのストーリー','calendar'];break;
+  default:d=['📋','歡迎來到故事旅行！','ストーリーの旅へようこそ！','審核學生的信，看看這週的進度。','投稿の確認と今週の進み具合。','查看老師管理畫面','先生用の画面','teacher']}
+ $('homeAction').innerHTML=`<div class="mailicon">${d[0]}</div><div><h2>${d[1]}</h2><p>${d[2]}</p><p>${d[3]}<br>${d[4]}</p><button class="btn" style="margin-top:12px" onclick="go('${d[7]}')">${d[5]}<small>${d[6]}</small></button></div>`}
+
+/* ================= 撕日曆 ================= */
+function topWeek(){let w=1;while(w<=13&&torn.has(w))w++;return w}
+function renderPad(){const pg=$('padPage'),cw=curWeek(),w=topWeek();
+ $('padUnder').style.display=w<13?'block':'none';
+ if(w>13){pg.className='cal-page final side-MEET';pg.innerHTML=`<div class="cp-band">3 / 17</div><div class="cp-perf"></div><div class="cp-big">💗</div><div class="cp-unit">見面了！· 会えたね！</div><div class="cp-hint">見面那天的合照，會貼在這一頁。<br>会った日の写真をここに貼ろう。</div>`;$('tearBtn').disabled=true;return}
+ const locked=w>cw,sd=side(w),left=Math.ceil((MEET-weekStart(w))/(7*DAY));
+ pg.className='cal-page side-'+sd+(locked?' locked':'');
+ pg.innerHTML=`<div class="cp-band">WEEK ${w} / 13</div><div class="cp-perf"></div><div class="cp-top">${w===13?'這週見面！· 今週会える！':'距離見面還有 · 会う日まであと'}</div><div class="cp-big">${w===13?'3/17':left}</div><div class="cp-unit">${w===13?'':'週 · 週'}</div><div class="cp-date">${weekRange(w)}</div><div class="cp-side">${sideLabel(w)}</div><div class="cp-hint">${locked?`🔒 ${md(weekStart(w))} 才能撕 · ${md(weekStart(w))}からめくれます`:'↓ 往下拉，撕開這一頁<br>下に引いてめくろう'}</div>`;
+ $('tearBtn').disabled=locked}
+function initPad(){const pg=$('padPage');let sy=0,dy=0,down=false;
+ pg.addEventListener('pointerdown',e=>{if(pg.classList.contains('falling')||pg.classList.contains('final'))return;down=true;sy=e.clientY;dy=0;pg.setPointerCapture(e.pointerId);pg.style.transition='none'});
+ pg.addEventListener('pointermove',e=>{if(!down)return;dy=Math.max(0,e.clientY-sy);if(pg.classList.contains('locked'))dy=Math.min(dy,12);pg.style.transform=`rotate(${Math.min(dy/5,28)}deg) translateY(${dy*.25}px)`});
+ pg.addEventListener('pointerup',()=>{if(!down)return;down=false;pg.style.transition='';if(dy>70||dy<5)tear();else pg.style.transform=''});
+ pg.addEventListener('pointercancel',()=>{down=false;pg.style.transition='';pg.style.transform=''});
+ pg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tear()}})}
+function tear(){const pg=$('padPage');if(pg.classList.contains('final')||pg.classList.contains('falling'))return;
+ if(pg.classList.contains('locked')){pg.style.transform='';pg.classList.remove('shake');void pg.offsetWidth;pg.classList.add('shake');return}
+ const w=topWeek();tearSound();pg.style.transform='';pg.classList.add('falling');
+ setTimeout(()=>{torn.add(w);shownWeek=w;if(LIVE)store.set('ogs-torn-'+auth.me,[...torn]);pg.style.transition='none';pg.classList.remove('falling');renderPad();void pg.offsetWidth;pg.style.transition='';renderWeekLetters()},720)}
+function tearSound(){try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),n=Math.floor(a.sampleRate*.4),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2)*(Math.random()<.3?1:.35);
+ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2200;f.Q.value=.7;g.gain.value=.45;s.connect(f).connect(g).connect(a.destination);s.start();s.onended=()=>a.close()}catch(e){}}
+function renderWeekLetters(){const el=$('weekLetters'),w=shownWeek;
+ if(!w){el.innerHTML=`<div class="wl-empty">📅<br>撕開日曆，就能看到這週大家寄了什麼。<br>カレンダーをめくると、今週の手紙が見られます。</div>`;return}
+ const arr=posts.filter(p=>p.week===w).sort((a,b)=>(b.main-a.main)||(a.route-b.route)),show=arr.slice(0,4);
+ el.innerHTML=`<div class="wl-head"><div><span class="eyebrow">WEEK ${w}</span><h2>第 ${w} 週的明信片 <small>第${w}週の手紙</small></h2><p class="muted" style="margin:0">${weekRange(w)} · ${sideLabel(w)}</p></div><button class="btn secondary" onclick="go('calendar')">看全部週次<small>すべての週を見る</small></button></div>`+
+ (arr.length?`<div class="pc-grid">${show.map(p=>`<div class="pc-click" onclick="openPost('${p.id}')">${postcard(p,true)}</div>`).join('')}</div>${arr.length>4?`<div class="miniNav"><button class="btn blue" onclick="openWeek(${w})">還有 ${arr.length-4} 張 · ほか${arr.length-4}枚</button></div>`:''}`:'<div class="wl-empty">✈️ 這週的信還在路上 · 今週の手紙はまだ旅の途中です</div>')}
+
+/* ================= 倒數日曆頁 ================= */
+function renderCalendar(){$('vWeek').classList.toggle('on',calView==='week');$('vMonth').classList.toggle('on',calView==='month');const cw=curWeek();
+ if(calView==='week'){let h='<div class="weekGrid">';for(let w=1;w<=13;w++){const sd=side(w),left=Math.ceil((MEET-weekStart(w))/(7*DAY)),arr=posts.filter(p=>p.week===w&&p.main&&w<=cw);
+   const st=w>cw?'🔒 還沒到 · まだ':torn.has(w)?'✓ 已撕開 · めくった':w===cw?'✨ 這週 · 今週':'還沒撕 · まだめくっていない';
+   h+=`<button class="wk ${w===cw?'current':''} ${torn.has(w)?'torn':''}" onclick="openWeek(${w})" ${w>cw?'disabled':''}><div class="wk-band side-${sd}">W${w}</div><div class="wk-left">${w===13?'3/17':left+'<small> 週</small>'}</div><div class="wk-date">${weekRange(w)}</div><div class="wk-thumbs">${arr.map(p=>`<span class="m-${p.media}">${p.mediaUrl&&!(p.mediaMime||'').startsWith('video/')?`<img src="${p.mediaUrl}" alt="">`:p.emoji}</span>`).join('')}</div><div class="wk-state">${st}</div></button>`}
+  $('calBody').innerHTML=h+'</div>'}
+ else $('calBody').innerHTML='<div class="months">'+[[2026,11],[2027,0],[2027,1],[2027,2]].map(([y,m])=>monthHTML(y,m)).join('')+'</div>'}
+function monthHTML(y,m){const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),cw=curWeek(),t=today(),base=new Date(2026,11,17);
+ let h=`<div class="month"><h3>${y} 年 ${m+1} 月 <small>${y}年${m+1}月</small></h3><div class="mgrid">`+[['日','日'],['一','月'],['二','火'],['三','水'],['四','木'],['五','金'],['六','土']].map(x=>`<b>${x[0]}<small>${x[1]}</small></b>`).join('');
+ for(let i=0;i<first.getDay();i++)h+='<span></span>';
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d),idx=Math.round((dt-base)/DAY);
+  if(idx<0||idx>90){h+=`<span class="md off">${d}</span>`;continue}
+  const w=Math.min(13,Math.floor(idx/7)+1),n=posts.filter(p=>p.week<=cw&&sameDay(p.date,dt)).length;
+  h+=`<button class="md side-${side(w)} ${w>cw?'future':''} ${sameDay(dt,t)?'today':''} ${idx===90?'meet':''}" onclick="openWeek(${w})" ${w>cw?'disabled':''} title="W${w}">${idx===90?'💗':d}${n?`<i>${'•'.repeat(Math.min(n,4))}</i>`:''}</button>`}
+ return h+'</div></div>'}
+function openWeek(w){const arr=posts.filter(p=>p.week===w&&p.week<=curWeek()).sort((a,b)=>(b.main-a.main)||(a.route-b.route));
+ $('modalContent').innerHTML=`<span class="eyebrow">WEEK ${w}</span><h2 style="font-family:Georgia,'Noto Serif TC',serif;margin:6px 0">第 ${w} 週 · 第${w}週</h2><p class="muted">${weekRange(w)} · ${sideLabel(w)}</p>`+(arr.length?`<div class="pc-grid">${arr.map(p=>`<div class="pc-click" onclick="openPost('${p.id}')">${postcard(p,true)}</div>`).join('')}</div>`:'<p class="muted">這週還沒有信。· まだ手紙はありません。</p>');
+ $('modalback').classList.add('on')}
+
+/* ================= 寄信流程 ================= */
+function stateMsg(t){const box=(icon,a,b,btns)=>`<div class="panel" style="text-align:center;padding:36px 20px"><div style="font-size:54px">${icon}</div><h2>${a}</h2><p class="muted">${b}</p><div class="miniNav" style="justify-content:center">${btns}</div></div>`;
+ const home=`<button class="btn secondary" onclick="go('home')">回到首頁<small>ホームに戻る</small></button>`,exp=`<button class="btn blue" onclick="go('explore')">看看大家的故事<small>みんなのストーリー</small></button>`;
+ if(t.state==='pending'||t.state==='sent'){const lk=t.item.locked;return box(lk?'🔒':'📮',lk?'下一位已經開始回覆，信已鎖定':(t.state==='pending'?'你的信正在等老師確認':'你的信已經寄出了！'),lk?'次の人が書き始めたので、編集できません。':'次の人が書き始めるまでは、文章や写真を変更できます。',(lk?'':`<button class="btn" onclick="editMine()">修改我的信<small>手紙を編集する</small></button>`)+exp)}
+ const m={other:['🌿','這週輪到對方寫信','今週は相手の番です。'],rest:['☕','這輪你可以休息','今回はお休みです。'],before:['📅','12/17 才開始喔','12/17 からスタートします。'],meet:['🎉','見面週！不用寫信了','今週はいよいよ会えます！'],alldone:['✅','這週的五封信都寄出了','今週の5通はすべて届きました。'],teacher:['📋','老師不需要寫信','先生は「先生用」から確認できます。']}[t.state]||['✉️','',''];
+ return box(m[0],m[1],m[2],exp+home)}
+function renderMail(){const t=task(),flow=t.state==='todo'||(editing&&t.item&&!t.item.locked);
+ $('mailFlow').style.display=flow?'block':'none';$('mailMsg').innerHTML=flow?'':stateMsg(t);if(!flow)return;
+ $('mailUnopened').style.display=opened?'none':'block';$('mailOpened').style.display=opened?'block':'none';
+ $('mailWho').textContent='FOR '+t.who;
+ const L=t.letter,ansQ=draft.answerQ||L.q;
+ $('letterPost').innerHTML=(t.rejected?'<div class="status lock" style="margin-bottom:14px">↩ 老師把你的信退回了，請修改後再送出一次。<br>先生から差し戻されました。直してもう一度送ってください。</div>':'')+`<div style="font-weight:800;color:#a36d54;margin-bottom:12px">✉️ 你收到的信 · 届いた手紙</div>${postcard(L)}<div class="answerBox">你要回答的問題 · 答える質問<br><b>💬 ${esc(ansQ)}</b>${draft.answerQ?' <span class="pill">已換題 · 変更済み</span>':''}<br><button class="btn secondary tiny" style="margin-top:8px" onclick="swapQ()">這題太難？換一題 · 別の質問にする</button><div class="swapList" id="swapList"></div></div>`;
+ syncForm()}
+function openEnvelope(){opened=true;const t=task();if(LIVE&&t.letter&&!t.letter.virtual&&t.state==='todo')api('startReply',{pid:t.letter.pid||t.letter.id}).catch(()=>{});
+ if(LIVE&&t.item&&!draft.text){fillDraftFrom(t.item)}renderMail()}
+function fillDraftFrom(it){Object.assign(draft,{text:it.text||'',q:it.q||'',title:it.title||'',layout:it.layout||'bottom',tags:[...(it.tags||[])],fileId:it.fileId||'',mime:it.mime||'',type:(it.mime||'').startsWith('video/')?'video':'photo'});if(it.answering&&t0(it))draft.answerQ=it.answering}
+function t0(it){const L=letterFor(it.route,it.week);return L&&L.q!==it.answering}
+function swapQ(){const picks=[...BANK].sort(()=>Math.random()-.5).slice(0,3);
+ $('swapList').innerHTML=picks.map(b=>`<button onclick='chooseQ(${JSON.stringify(b[0]).replaceAll("'","&#39;")})'>${esc(b[0])}<small>${esc(b[1])} · ${esc(b[2])}</small></button>`).join('')+`<button onclick="chooseQ(null)">↩ 回答原本的問題 · 元の質問に戻す</button>`}
+function chooseQ(q){draft.answerQ=q;renderMail();renderPreview()}
+function inspireQ(){const b=BANK[Math.floor(Math.random()*BANK.length)];draft.q=b[0];$('nextQuestion').value=b[0];renderPreview()}
+function pickType(t){draft.type=t;$('photoChoice').classList.toggle('on',t==='photo');$('videoChoice').classList.toggle('on',t==='video');$('file').accept=t==='photo'?'image/*':'video/*';$('file').value='';$('fileInfo').textContent='';
+ $('fileTip').textContent=t==='photo'?'照片會自動縮小，上傳更快。写真は自動で小さくしてから送ります。':'影片最長 20 秒、最大 30MB；用手機一般畫質（1080p）錄就好，不要用 4K。20秒・30MBまで。4Kではなく通常画質で。';
+ $('textTip').textContent=t==='photo'?'最多 100 個英文單字，建議 30–100。英語100語まで（30〜100語がおすすめ）。':'影片可以只有環境音。文字最多 100 個英文單字。動画は環境音だけでもOK。文章は100語まで。'}
+function videoDuration(url){return new Promise(res=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>res(v.duration);v.onerror=()=>res(NaN);v.src=url})}
+function compressImage(file){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);
+ img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.82)};
+ img.onerror=()=>{URL.revokeObjectURL(u);res(null)};img.src=u})}
+const mb=n=>(n/1048576).toFixed(n<1048576?2:1)+' MB';
+async function fileChosen(){const f=$('file').files[0];if(!f)return;
+ if(draft.type==='photo'){$('fileInfo').textContent='處理中… 処理中…';const b=await compressImage(f);
+  if(!b){$('fileInfo').textContent='⚠️ 這張照片無法讀取（可能是 HEIC），請改用 JPG。読み込めません。JPGにしてください。';$('file').value='';return}
+  draft.blob=b;draft.fileId='';draft.url=URL.createObjectURL(b);draft.mime='image/jpeg';$('fileInfo').textContent=`✓ ${mb(f.size)} → ${mb(b.size)}`}
+ else{if(f.size>30*1048576){alert(`檔案太大（${mb(f.size)}），請用一般畫質重新錄，不要用 4K。\nファイルが大きすぎます。通常画質で撮り直してください。`);$('file').value='';return}
+  const url=URL.createObjectURL(f),dur=await videoDuration(url);
+  if(dur>20.5){alert(`影片 ${dur.toFixed(1)} 秒，超過 20 秒囉！\n動画は20秒以内にしてください。`);URL.revokeObjectURL(url);$('file').value='';return}
+  draft.blob=f;draft.fileId='';draft.url=url;draft.mime=f.type||'video/mp4';$('fileInfo').textContent=`✓ ${isNaN(dur)?'':dur.toFixed(1)+' 秒 · '}${mb(f.size)}`}
+ renderPreview()}
+function renderLayouts(){const L=[['left','字在左','左'],['right','字在右','右'],['top','字在上','上'],['bottom','字在下','下'],['center','字在中間','中央']];
+ $('layouts').innerHTML=L.map(([k,a,b])=>`<button class="lay ${draft.layout===k?'on':''}" onclick="draft.layout='${k}';renderLayouts();updateCount()"><span class="ld ld-${k}"><b></b><u></u></span>${a}<br><small>${b}</small></button>`).join('')}
+function renderTagPicker(){$('tagPicker').innerHTML=Object.keys(TAGS).map(k=>`<button class="tag ${draft.tags.includes(k)?'on':''}" onclick="toggleTag('${k}')">${TAGS[k][0]}</button>`).join('')}
+function toggleTag(k){draft.tags=draft.tags.includes(k)?draft.tags.filter(x=>x!==k):[...draft.tags,k];renderTagPicker();renderPreview()}
+function updateCount(){const n=words(draft.text),over=n>MAXW;$('wordCount').textContent=`${n} / ${MAXW} words`+(over?' · 超過了，請刪減 · 多すぎます':'');$('wordCount').classList.toggle('over',over);$('submitBtn').disabled=over;
+ $('centerWarn').textContent=draft.layout==='center'&&n>50?'💡 文字放中間時，建議 50 字以內，照片才不會被蓋住。中央配置は50語以内がおすすめです。':'';renderPreview()}
+function renderPreview(){const t=task();if(!t.letter)return;$('preview').innerHTML=postcard({by:t.who,country:role==='jp'?'JP':'TW',layout:draft.layout,title:draft.title||'Your title',emoji:'🖼️',media:'sky',text:draft.text||'Your English answer will appear here…',q:draft.q,answering:draft.answerQ||t.letter.q,mediaUrl:draft.url,mediaMime:draft.mime,fileId:draft.url?'':draft.fileId,mime:draft.mime,date:today()})}
+function syncForm(){$('storyText').value=draft.text;$('nextQuestion').value=draft.q;$('title').value=draft.title;
+ $('photoChoice').classList.toggle('on',draft.type==='photo');$('videoChoice').classList.toggle('on',draft.type==='video');$('file').accept=draft.type==='photo'?'image/*':'video/*';
+ pickTips();renderLayouts();renderTagPicker();updateCount()}
+function pickTips(){const keep=$('fileInfo').textContent;const t=draft.type;$('fileTip').textContent=t==='photo'?'照片會自動縮小，上傳更快。写真は自動で小さくしてから送ります。':'影片最長 20 秒、最大 30MB；用手機一般畫質（1080p）錄就好，不要用 4K。20秒・30MBまで。4Kではなく通常画質で。';$('textTip').textContent=t==='photo'?'最多 100 個英文單字，建議 30–100。英語100語まで（30〜100語がおすすめ）。':'影片可以只有環境音。文字最多 100 個英文單字。動画は環境音だけでもOK。文章は100語まで。';$('fileInfo').textContent=keep}
+function resetForm(){['storyText','nextQuestion','title','file'].forEach(id=>$(id).value='');$('fileInfo').textContent=''}
+function submitStory(){const t=task();if(!t.letter)return;const n=words(draft.text);
+ if(!draft.text.trim()||!draft.q.trim()){alert('請輸入英文回答和下一個問題。\n英語の答えと次の質問を入力してください。');return}
+ if(n>MAXW){alert('超過 100 個英文單字了。\n100語以内にしてください。');return}
+ if(!draft.url&&!confirm('還沒有選照片或影片，確定送出嗎？\n写真・動画がまだありません。送信しますか？'))return;
+ const old=t.item;if(old&&old.locked){alert('已鎖定，不能修改。\n編集できません。');return}
+ if(LIVE){liveSubmit(t,old);return}
+ const item={pid:old?old.pid:'p'+Date.now(),route:t.r,week:t.w,by:t.who,country:role==='jp'?'JP':'TW',layout:draft.layout,title:draft.title.trim()||'A Letter from '+t.who,emoji:'✉️',media:'sky',text:draft.text.trim(),q:draft.q.trim(),answering:draft.answerQ||t.letter.q,tags:draft.tags.length?[...draft.tags]:['Feelings'],parent:t.letter.virtual?null:t.letter.id,main:true,mediaUrl:draft.url,mediaMime:draft.mime,locked:false,date:today()};
+ if(old){let i=posts.indexOf(old);if(i>=0)posts.splice(i,1);i=pending.indexOf(old);if(i>=0)pending.splice(i,1)}
+ pending.push(item);draft.submittedPid=item.pid;editing=false;go('complete')}
+function blobToB64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)})}
+async function apiRaw(body){const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(j.error)throw new Error(j.error);return j}
+const api=(action,data={})=>apiRaw({action,code:auth.code,me:auth.me,...data});
+async function liveSubmit(t,old){const btn=$('submitBtn'),label=btn.innerHTML;btn.disabled=true;btn.innerHTML='上傳中…<small>アップロード中（動画は1分ほど）</small>';
+ try{let file=null;if(draft.blob)file={data:await blobToB64(draft.blob),mime:draft.mime,name:draft.type==='photo'?'photo.jpg':'video'};
+  const j=await api('submit',{pid:old?old.pid:null,main:true,route:t.r,layout:draft.layout,title:draft.title.trim()||'A Letter from '+t.who,text:draft.text.trim(),q:draft.q.trim(),answering:draft.answerQ||t.letter.q,tags:draft.tags,parent:t.letter.virtual?'':(t.letter.pid||t.letter.id),file});
+  draft.submittedPid=j.pid;draft.blob=null;editing=false;await reload(true);go('complete')}
+ catch(e){alert('送出失敗 · 送信できませんでした：\n'+e.message)}
+ finally{btn.innerHTML=label;btn.disabled=false;updateCount()}}
+function renderComplete(){$('lockDemoBtn').style.display=LIVE?'none':'';const it=findMine();const lk=it&&it.locked;$('editStatus').className='status'+(lk?' lock':'');
+ $('editStatus').innerHTML=lk?'🔒 下一位已經開始回覆，現在不能修改。<br>次の人が書き始めたため、編集できません。':'📮 老師確認後，信就會寄到下一位同學手上。下一位開始回覆前，你都可以修改。<br>先生が確認してから届きます。次の人が書き始めるまで編集できます。<br><small>（示範：切換成「老師」身分就能審核這封信）</small>'}
+function editMine(){const it=findMine();if(!it)return;if(it.locked){alert('已鎖定，不能修改。\n編集できません。');return}if(LIVE&&!draft.text)fillDraftFrom(it);editing=true;opened=true;go('mail')}
+function lockDemo(){const it=findMine();if(!it){alert('請先送出一封信。');return}it.locked=true;renderComplete()}
+
+/* ================= 大家的故事、書籤、單張 ================= */
+function renderExplore(){const q=$('search').value.toLowerCase().trim();
+ $('filters').innerHTML=['All',...Object.keys(TAGS)].map(t=>`<button class="tag ${filter===t?'on':''}" onclick="filter='${t}';renderExplore()">${t==='All'?'全部 · すべて':TAGS[t][0]}</button>`).join('');
+ const arr=visible().filter(p=>(filter==='All'||(p.tags||[]).includes(filter))&&[p.by,p.title,p.text,p.q,...(p.tags||[]).map(t=>t+' '+TAGS[t][0]+' '+TAGS[t][1])].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.week-a.week||a.route-b.route);
+ $('searchResult').textContent=`找到 ${arr.length} 張明信片 · ${arr.length}枚の手紙が見つかりました`;
+ $('exploreGrid').innerHTML=arr.map(miniPost).join('')||'<p class="muted">沒有找到符合的故事。· 見つかりませんでした。</p>'}
+function renderBook(){$('bookGrid').innerHTML=bookmarks.map(byId).filter(p=>p&&p.week<=curWeek()).map(miniPost).join('')||'<p class="muted">還沒有收藏。· まだ保存されていません。</p>'}
+function openPost(id){const p=byId(id);if(!p)return;const kids=posts.filter(x=>x.parent===id&&!x.main&&x.week<=curWeek()),par=byId(p.parent);
+ $('modalContent').innerHTML=`<div style="font-weight:800;color:#a36d54;margin-bottom:10px">${p.main?'主線故事 · メインストーリー':'🌱 自由支線 · 自由な返信'} · W${p.week}</div>${postcard(p)}${par?`<p class="hint">↩ 回覆：<a href="#" onclick="openPost('${par.id}');return false">${esc(par.title)}</a>（${esc(byLabel(par))}）</p>`:''}<div class="miniNav"><button class="btn secondary" onclick="bookmark('${id}')">🔖 收藏<small>しおりに保存</small></button><button class="btn green" onclick="branchForm('${id}')">🌱 我也想分享<small>わたしもシェアする</small></button></div>${kids.length?`<div class="bar"><h3>從這裡延伸的故事 <small>ここから広がった話</small></h3></div><div class="exploreGrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${kids.map(miniPost).join('')}</div>`:''}`;
+ $('modalback').classList.add('on')}
+function bookmark(id){if(!bookmarks.includes(id))bookmarks.push(id);if(LIVE)store.set('ogs-bm-'+auth.me,bookmarks);closeModal();alert('已放進書籤！\nしおりに保存しました！')}
+function branchForm(id){const p=byId(id);if(curWeek()<1){alert('12/17 才開始喔！\n12/17からです。');return}
+ $('modalContent').innerHTML=`<div style="font-weight:800;color:#71917b">🌱 自由支線 · 自由な返信</div><h2>從這張明信片，長出另一段故事</h2><p class="muted">この手紙から、新しいストーリーを広げてみよう。</p><div class="notice">${esc(byLabel(p))}：${esc(p.title)}</div><label class="field">照片或影片（選填，影片 20 秒內）<small>写真・動画（任意、動画は20秒以内）</small></label><input id="branchFile" type="file" accept="image/*,video/*" class="input"><label class="field">英文分享（最多 100 字）· 英語で（100語まで）</label><textarea id="branchText" class="textarea" placeholder="This reminds me of..." oninput="$('bCount').textContent=words(this.value)+' / 100 words';$('bCount').classList.toggle('over',words(this.value)>100)"></textarea><div class="counter" id="bCount">0 / 100 words</div><button class="btn green" style="margin-top:15px" onclick="publishBranch('${id}')">🌱 延伸這段故事<small>このストーリーを続ける</small></button><p class="hint">不需要新問題；老師確認後就會出現在地圖上。<br>質問は必要ありません。先生の確認後にマップに表示されます。</p>`}
+async function publishBranch(id){const t=$('branchText').value.trim();if(!t){alert('請先輸入一段英文。\n英語で書いてください。');return}if(words(t)>MAXW){alert('超過 100 字了。\n100語以内にしてください。');return}
+ const parent=byId(id),f=$('branchFile').files[0];let url=null,mime=null;
+ if(f&&f.type.startsWith('video/')){if(f.size>30*1048576){alert('影片檔案太大（超過 30MB）。\n動画ファイルが大きすぎます。');return}url=URL.createObjectURL(f);const d=await videoDuration(url);if(d>20.5){URL.revokeObjectURL(url);alert(`影片 ${d.toFixed(1)} 秒，請剪到 20 秒內。\n動画は20秒以内にしてください。`);return}mime=f.type}
+ else if(f){const b=await compressImage(f);if(!b){alert('這張照片無法讀取，請改用 JPG。\n読み込めません。JPGにしてください。');return}url=URL.createObjectURL(b);mime='image/jpeg'}
+ if(LIVE){try{const blob=f?(mime==='image/jpeg'?await (await fetch(url)).blob():f):null;
+  await api('submit',{main:false,parent:id,route:parent.route,layout:'bottom',title:'A Little Echo',text:t,q:'',tags:parent.tags,file:blob?{data:await blobToB64(blob),mime,name:'branch'}:null});
+  closeModal();alert('已送出！老師確認後就會長出新的支線。\n送信しました！先生の確認後に表示されます。');reload(true)}catch(e){alert('送出失敗：'+e.message)}return}
+ const who=role==='jp'?'JP03':role==='teacher'?'TW01':'TW05';
+ pending.push({pid:'b'+Date.now(),route:parent.route,week:Math.max(1,curWeek()),by:who,country:role==='jp'?'JP':'TW',layout:'bottom',title:'A Little Echo',emoji:'💬',media:'sky',text:t,q:'',tags:parent.tags,parent:id,main:false,mediaUrl:url,mediaMime:mime,date:today()});
+ closeModal();alert('已送出！老師確認後就會長出新的支線。\n送信しました！先生の確認後に表示されます。')}
+function closeModal(){$('modalback').classList.remove('on');document.querySelectorAll('#modalContent video').forEach(v=>v.pause())}
+
+/* ================= 故事地圖 ================= */
+const COLORS=['#db92a8','#e6b66c','#75b8a2','#80b5d2','#b39bd8'];
+function renderMap(){const cw=curWeek(),X=w=>80+(w-1)*170,Y=r=>132+r*88,W=X(13)+95,H=575,last=Math.max(1,Math.min(cw,13));let s='';
+ for(let w=1;w<=13;w++){const sd=side(w);s+=`<rect x="${X(w)-85}" y="36" width="170" height="${H-46}" fill="${sd==='JP'?'#f9e3e6':sd==='MEET'?'#fff1c9':'#e1eef3'}" opacity="${w<=cw?.6:.22}"/><text x="${X(w)}" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="${w===cw?'#914640':'#6f6458'}">W${w}</text><text x="${X(w)}" y="78" text-anchor="middle" font-size="11" fill="#8a7b6d">${w===13?'3/17 🎉':md(weekStart(w))}</text>`}
+ if(cw>=1)s+=`<rect x="${X(cw)-85}" y="36" width="170" height="${H-46}" fill="none" stroke="#c16a58" stroke-width="2" stroke-dasharray="6 5"/>`;
+ for(let r=0;r<5;r++){s+=`<line x1="${X(1)-45}" y1="${Y(r)}" x2="${X(last)}" y2="${Y(r)}" stroke="${COLORS[r]}" stroke-width="5" stroke-linecap="round" opacity=".8"/>`;if(last<13)s+=`<line x1="${X(last)}" y1="${Y(r)}" x2="${X(13)}" y2="${Y(r)}" stroke="${COLORS[r]}" stroke-width="3" stroke-dasharray="3 9" opacity=".5"/>`}
+ const vis=visible(),placed=[],pos={};let nodes='',paths='';
+ vis.filter(p=>p.main).forEach(p=>{const xy=[X(p.week),Y(p.route)];pos[p.id]=xy;placed.push(xy);
+  nodes+=`<g class="node" onclick="openPost('${p.id}')"><circle cx="${xy[0]}" cy="${xy[1]}" r="19" fill="${p.country==='JP'?'#ffe0e4':'#cfecef'}" stroke="#fff" stroke-width="3"/><text x="${xy[0]}" y="${xy[1]+5}" font-size="15" text-anchor="middle">${p.emoji}</text><text x="${xy[0]}" y="${xy[1]-26}" font-size="11" text-anchor="middle" fill="#5d6b77" font-weight="700">${p.by}</text></g>`});
+ const cands=[];[70,-70,95,-95,45,-45,120,-120].forEach(dx=>[38,-38,24,-24,0].forEach(dy=>cands.push([dx,dy])));
+ let left=vis.filter(p=>!p.main),guard=0;
+ while(left.length&&guard++<50){left=left.filter(b=>{const par=pos[b.parent];if(!par)return true;const lane=Y(b.route);
+  let best=null;for(const [dx,dy] of cands){const x=par[0]+dx,y=par[1]+dy;if(Math.abs(y-lane)>40||x<X(1)-60||x>X(13)+60)continue;if(placed.every(q=>Math.hypot(q[0]-x,q[1]-y)>=38)){best=[x,y];break}}
+  if(!best)best=[par[0]+60,par[1]+30];pos[b.id]=best;placed.push(best);
+  paths+=`<path d="M${par[0]} ${par[1]} Q${(par[0]+best[0])/2} ${par[1]} ${best[0]} ${best[1]}" stroke="#bba7bc" stroke-width="2.5" stroke-dasharray="5 6" fill="none"/>`;
+  nodes+=`<g class="node" onclick="openPost('${b.id}')"><circle cx="${best[0]}" cy="${best[1]}" r="15" fill="#f4dfed" stroke="#fff" stroke-width="3"/><text x="${best[0]}" y="${best[1]+5}" font-size="13" text-anchor="middle">${b.emoji}</text></g>`;return false})}
+ const svg=$('mapSvg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+ svg.innerHTML=`<rect width="${W}" height="${H}" fill="#fcfaf1" rx="6"/>${s}${paths}${nodes}`;
+ const sc=$('mapScroll');requestAnimationFrame(()=>{sc.scrollLeft=Math.max(0,X(last)-sc.clientWidth/2)})}
+function routePosts(){return visible().filter(p=>p.main&&p.route===Number($('journeySelect').value)).sort((a,b)=>a.week-b.week)}
+function renderPlayer(){const arr=routePosts();if(!arr.length){$('player').innerHTML='<p class="muted">這條故事還沒開始。· まだ始まっていません。</p>';return}if(playerIndex>=arr.length)playerIndex=0;const p=arr[playerIndex];
+ $('player').innerHTML=`<span class="pill">${playerIndex+1} / ${arr.length} · W${p.week}</span><div style="margin-top:10px">${postcard(p)}</div>`;
+ const v=$('player').querySelector('video');if(v&&autoplay){v.muted=true;v.play().catch(()=>{})}}
+function playerStep(n){const arr=routePosts();if(!arr.length)return;playerIndex=(playerIndex+n+arr.length)%arr.length;renderPlayer()}
+function autoplayToggle(){if(autoplay){clearInterval(autoplay);autoplay=null;$('playBtn').innerHTML='▶ 連續播放<small>連続再生</small>'}else{autoplay=setInterval(()=>{if(!$('map').classList.contains('on')){autoplayToggle();return}playerStep(1)},6000);$('playBtn').innerHTML='⏸ 暫停<small>一時停止</small>'}}
+
+/* ================= 老師頁 ================= */
+function renderTeacher(){const cw=curWeek();
+ const todoRev=pending.filter(p=>(p.status||'pending')==='pending'&&(!LIVE||p.country===auth.country));$('reviewList').innerHTML=todoRev.length?todoRev.map(p=>`<div class="review">${postcard(p)}${p.main?`<label class="field">下一個問題（可修改）<small>次の質問（編集できます）</small></label><input class="input" id="rq_${p.pid}" value="${esc(p.q)}">`:''}<div class="miniNav"><button class="btn green" onclick="approve('${p.pid}')">✓ 通過並寄出<small>承認して送る</small></button><button class="btn secondary" onclick="reject('${p.pid}')">退回修改<small>差し戻す</small></button></div></div>`).join(''):'<p class="muted">目前沒有待審核的信。· 確認待ちはありません。<br>（示範：切換成學生身分送出一封信，再切回老師就會出現在這裡）</p>';
+ if(cw<1||cw>12){$('weekTitle').textContent=cw<1?'12/17 開始 · 12/17スタート':'見面週 · 会う週';$('weekTable').innerHTML='';}
+ else{$('weekTitle').textContent=`第 ${cw} 週進度（${weekRange(cw)}）· 第${cw}週の進み具合`;
+  let h='<thead><tr><th>故事 / ストーリー</th><th>寫信 / 書く人</th><th>回覆 / 返信先</th><th>狀態 / 状態</th></tr></thead><tbody>';
+  for(let r=0;r<5;r++){const L=letterFor(r,cw),done=posts.find(p=>p.main&&p.route===r&&p.week===cw),pend=pending.find(p=>p.main&&p.route===r&&p.week===cw);
+   h+=`<tr><td><span style="color:${COLORS[r]}">●</span> 故事 ${r+1}</td><td>${done?done.by:pend?pend.by:writer(cw,r)}</td><td>${esc(byLabel(L))}：${esc(L.title)}</td><td>${done?'✅ 已寄出 · 送信済み':pend?'📝 待審核 · 確認待ち':'🕓 還沒交 · 未提出'}</td></tr>`}
+  $('weekTable').innerHTML=h+'</tbody>'}
+ renderSchedule()}
+async function approve(pid){if(LIVE){const inp=$('rq_'+pid);try{await api('review',{pid,decision:'approve',q:inp?inp.value.trim():null});await reload(true);renderTeacher()}catch(e){alert(e.message)}return}const i=pending.findIndex(p=>p.pid===pid);if(i<0)return;const p=pending[i],inp=$('rq_'+pid);if(inp)p.q=inp.value.trim()||p.q;p.id='u'+pid;posts.push(p);pending.splice(i,1);renderTeacher();alert('已寄出！· 送信しました！')}
+async function reject(pid){if(LIVE){if(!confirm('確定退回？學生需要修改後重新送出。\n差し戻しますか？'))return;try{await api('review',{pid,decision:'reject'});await reload(true);renderTeacher()}catch(e){alert(e.message)}return}const i=pending.findIndex(p=>p.pid===pid);if(i<0)return;if(!confirm('確定退回？學生需要重新送出。\n差し戻しますか？'))return;pending.splice(i,1);renderTeacher()}
+function renderSchedule(){const cw=curWeek(),cur=side(cw)==='TW'?(cw+1)/2:0,tot=Array(8).fill(0);
+ let h='<thead><tr><th>回</th><th>週次 / 日期</th>'+Array.from({length:8},(_,i)=>`<th>TW0${i+1}</th>`).join('')+'</tr></thead><tbody>';
+ ROUNDS.forEach((a,i)=>{const w=i*2+1;h+=`<tr class="${cur===i+1?'cur':''}"><td>${i+1}</td><td>W${w} · ${md(weekStart(w))}</td>`+Array.from({length:8},(_,j)=>{const on=a.includes(j+1);if(on)tot[j]++;return `<td>${on?'💌':'—'}</td>`}).join('')+'</tr>'});
+ $('schedule').innerHTML=h+`<tr><td></td><td><b>次數 / 回数</b></td>${tot.map(n=>`<td><b>${n}</b></td>`).join('')}</tr></tbody>`}
+
+/* ================= 啟動 ================= */
+/* ================= 正式模式：登入與讀取 ================= */
+let lgTmp=null;
+async function doLogin(){const code=$('lgCode').value.trim();if(!code)return;$('lgMsg').textContent='確認中… 確認しています…';
+ try{const j=await apiRaw({action:'login',code});NAMES=j.names||{};lgTmp={code,role:j.role,country:j.country};
+  if(j.role==='teacher'){finishLogin({...lgTmp,me:'TEACHER_'+j.country});return}
+  $('lgWho').innerHTML=j.roster.map(id=>`<option value="${id}">${id}${NAMES[id]?' · '+esc(NAMES[id]):''}</option>`).join('');
+  $('lgStep1').style.display='none';$('lgStep2').style.display='block';$('lgMsg').textContent=''}
+ catch(e){$('lgMsg').textContent='❌ '+e.message}}
+function pickWho(){finishLogin({...lgTmp,me:$('lgWho').value})}
+function finishLogin(a){auth=a;store.set('ogs-auth',a);$('login').classList.remove('on');applyAuth();reload()}
+function logout(){try{localStorage.removeItem('ogs-auth')}catch(e){}location.reload()}
+function applyAuth(){role=auth.role==='teacher'?'teacher':auth.country.toLowerCase();
+ $('demoDate').style.display='none';$('role').style.display='none';
+ $('meChip').style.display='flex';$('meChip').innerHTML=`${auth.role==='teacher'?'👩‍🏫 '+(auth.country==='TW'?'台灣老師':'日本の先生'):(auth.country==='TW'?'🇹🇼 ':'🇯🇵 ')+auth.me+(NAMES[auth.me]?' '+esc(NAMES[auth.me]):'')}<button class="btn secondary tiny" onclick="reload()">↻</button><button class="btn secondary tiny" onclick="logout()">登出 · ログアウト</button>`;
+ bookmarks=store.get('ogs-bm-'+auth.me)||[];torn=new Set(store.get('ogs-torn-'+auth.me)||[]);}
+const fromRow=r=>({id:r.pid,pid:r.pid,week:Number(r.week),route:Number(r.route),main:r.main===true||r.main==='TRUE',by:r.by,country:r.country,layout:r.layout||'bottom',title:r.title||'',text:String(r.text||''),q:r.q||'',answering:r.answering||'',tags:r.tags?String(r.tags).split(',').filter(Boolean):[],parent:r.parent||null,fileId:r.fileId||'',mime:r.mime||'',status:r.status,locked:r.locked===true||r.locked==='TRUE',date:new Date(r.created),emoji:'✉️',media:'sky'});
+async function reload(quiet){try{const j=await api('list');serverWeek=j.week;NAMES=j.names||NAMES;const all=(j.posts||[]).map(fromRow);
+  posts=all.filter(p=>p.status==='approved');pending=all.filter(p=>p.status!=='approved');
+  const cw=curWeek(),done=[...torn].filter(w=>w<=cw);shownWeek=done.length?Math.max(...done):null;
+  applyAuth();if(quiet){countDays();renderHome();renderPad();renderWeekLetters()}else renderAll()}
+ catch(e){if(/通行碼|ログイン/.test(e.message)){logout();return}alert('讀取失敗 · 読み込めませんでした：\n'+e.message)}}
+
+initPad();pickType('photo');
+if(LIVE){posts=[];pending=[];bookmarks=[];const a=store.get('ogs-auth');if(a&&a.code){auth=a;applyAuth();reload()}else $('login').classList.add('on');countDays();renderPad();renderWeekLetters()}
+else{fillDateSelect();(function(){const cw=curWeek();for(let w=1;w<cw;w++)torn.add(w);shownWeek=cw>1?cw-1:null})();countDays();renderHome();renderPad();renderWeekLetters();renderSchedule()}
+</script>
+</body>
+</html>
