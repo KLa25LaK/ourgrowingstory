@@ -839,7 +839,7 @@ async function reload(quiet){try{const j=await api('list');serverWeek=j.week;NAM
  catch(e){if(/通行碼|ログイン/.test(e.message)){logout();return}alert('讀取失敗 · 読み込めませんでした：\n'+e.message)}}
 
 initPad();pickType('photo');
-if(LIVE){posts=[];pending=[];bookmarks=[];const a=store.get('ogs-auth');if(a&&a.code){auth=a;applyAuth();reload()}else $('login').classList.add('on');countDays();renderPad();renderWeekLetters()}
+if(LIVE){$('demoDate').style.display='none';$('role').style.display='none';posts=[];pending=[];bookmarks=[];const a=store.get('ogs-auth');if(a&&a.code){auth=a;applyAuth();reload()}else $('login').classList.add('on');countDays();renderPad();renderWeekLetters()}
 else{fillDateSelect();(function(){const cw=curWeek();for(let w=1;w<cw;w++)torn.add(w);shownWeek=cw>1?cw-1:null})();countDays();renderHome();renderPad();renderWeekLetters();renderSchedule()}
 </script>
 </body>
